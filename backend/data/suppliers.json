@@ -1,0 +1,25 @@
+{
+  "_note": "Fictional supplier book. Shares are of the imported (USD) or local (EGP) materials bill and add up to 100 within each group.",
+  "stock_cover_weeks": {"imported": 6, "local": 2},
+  "suppliers": [
+    {"name": "Orion Polymers Trading FZE", "group": "imported", "material": "Polymer resin (main raw material)", "share_pct": 70,
+     "has_fx_clause": true, "single_source": true,
+     "backup": {"name": "Baltic Resin GmbH", "price_premium_pct": 12, "ramp_up_weeks": 12},
+     "note": "Raw Material Supply Agreement: FX sharing (5.3), minimum volume (8.1-8.2). A new resin grade takes about 3 months to qualify."},
+    {"name": "Shenzhen Additives Co.", "group": "imported", "material": "Additives and colour masterbatch", "share_pct": 20,
+     "has_fx_clause": false, "single_source": false,
+     "backup": {"name": "Mumbai Chem Ltd", "price_premium_pct": 8, "ramp_up_weeks": 4}, "note": ""},
+    {"name": "Istanbul Line Parts", "group": "imported", "material": "Machine spare parts", "share_pct": 10,
+     "has_fx_clause": false, "single_source": false,
+     "backup": {"name": "Local workshop", "price_premium_pct": 15, "ramp_up_weeks": 2}, "note": ""},
+    {"name": "Egyptian Carton Co.", "group": "local", "material": "Cartons and packaging", "share_pct": 55,
+     "has_fx_clause": false, "single_source": false,
+     "backup": {"name": "Two local carton makers", "price_premium_pct": 5, "ramp_up_weeks": 1}, "note": ""},
+    {"name": "Delta Chemicals", "group": "local", "material": "Solvents and inks", "share_pct": 30,
+     "has_fx_clause": false, "single_source": false,
+     "backup": {"name": "Alexandria Solvents", "price_premium_pct": 7, "ramp_up_weeks": 2}, "note": ""},
+    {"name": "Other local suppliers", "group": "local", "material": "Various", "share_pct": 15,
+     "has_fx_clause": false, "single_source": false,
+     "backup": {"name": "Market", "price_premium_pct": 3, "ramp_up_weeks": 0}, "note": "", "is_group": true}
+  ]
+}

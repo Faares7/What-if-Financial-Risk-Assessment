@@ -1,0 +1,25 @@
+{
+  "_note": "Exchange-rate and inflation figures are approximate public figures. The company's own reactions are fictional.",
+  "fx_to_inflation_pass_through": {
+    "value": 0.2,
+    "source": "Rough estimate from the 2016 and 2024 devaluations (illustrative)",
+    "text": "Each 1% rise in the dollar adds about 0.2 percentage points to Egyptian inflation within a year."
+  },
+  "devaluations": [
+    {"event": "November 2016 pound float", "usd_egp_before": 8.9, "usd_egp_after": 17.8, "dollar_change_pct": 100,
+     "inflation_peak_pct": 33, "months_to_inflation_peak": 8,
+     "company": {"units_sold_change_pct": -12, "price_rise_passed_on_pct": 22, "months_to_pass_on_prices": 4,
+                 "months_to_recover_units": 9, "observed_price_elasticity": -0.45,
+                 "lesson": "Prices were raised in two steps; the distributor accepted after 60 days' notice."}},
+    {"event": "March 2024 pound float", "usd_egp_before": 30.9, "usd_egp_after": 47.5, "dollar_change_pct": 54,
+     "inflation_peak_pct": 35, "months_to_inflation_peak": 1,
+     "company": {"units_sold_change_pct": -7, "price_rise_passed_on_pct": 15, "months_to_pass_on_prices": 3,
+                 "months_to_recover_units": 6, "observed_price_elasticity": -0.5,
+                 "lesson": "A union raise above plan followed in July; the board approved price rises above 5%."}}
+  ],
+  "annual_results": [
+    {"year": 2024, "revenue": 980, "ebitda": 190, "net_income": 41, "dscr": 1.31},
+    {"year": 2025, "revenue": 1105, "ebitda": 238, "net_income": 72, "dscr": 1.42},
+    {"year": 2026, "revenue": 1160, "ebitda": 252, "net_income": 82, "dscr": 1.45}
+  ]
+}

@@ -118,7 +118,9 @@ def _events(req: ScenarioRequest):
         report = saved["report"]
         for step, secs in report.get("timings", {}).items():
             time.sleep(0.12)
-            yield {"type": "step", "step": step, "label": STEP_LABELS.get(step, step), "seconds": secs}
+            team = report.get("team", {}).get(step.removesuffix("_agent"), {})
+            yield {"type": "step", "step": step, "label": STEP_LABELS.get(step, step), "seconds": secs,
+                   "skipped": step.endswith("_agent") and not team.get("ran", True)}
         yield {"type": "report", "report": {**report, "saved_at": saved["saved_at"], "from_saved": True}}
         return
 

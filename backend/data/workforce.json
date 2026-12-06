@@ -1,0 +1,38 @@
+{
+  "_note": "Fictional workforce data for Delta Nile Manufacturing. Department costs (EGP millions per year, incl. employer social insurance) add up to income.wages in company.json.",
+  "departments": [
+    {"id": "production", "name": "Production", "headcount": 420, "cost_egp_m": 60.0, "avg_tenure_years": 6,
+     "overtime_pct": 9, "turnover_pct": 14, "spare_capacity_pct": 5,
+     "note": "Three shifts; overtime is already used to meet demand, so cuts beyond the spare capacity reduce output"},
+    {"id": "maintenance", "name": "Maintenance & engineering", "headcount": 60, "cost_egp_m": 13.0, "avg_tenure_years": 8,
+     "overtime_pct": 6, "turnover_pct": 8, "spare_capacity_pct": 0, "note": "Keeps the lines running; hard to hire"},
+    {"id": "sales", "name": "Sales & distribution", "headcount": 70, "cost_egp_m": 15.0, "avg_tenure_years": 4,
+     "overtime_pct": 0, "turnover_pct": 18, "spare_capacity_pct": 0, "note": "Owns the key customer relationships"},
+    {"id": "admin", "name": "Admin & finance", "headcount": 40, "cost_egp_m": 12.0, "avg_tenure_years": 7,
+     "overtime_pct": 0, "turnover_pct": 10, "spare_capacity_pct": 0, "note": "Back office"},
+    {"id": "management", "name": "Management", "headcount": 10, "cost_egp_m": 10.0, "avg_tenure_years": 9,
+     "overtime_pct": 0, "turnover_pct": 5, "spare_capacity_pct": 0, "note": "Includes 3 expatriate engineers"}
+  ],
+  "policies": {
+    "union_raise": {
+      "share_of_inflation": 0.7, "minimum_pct": 7, "effective_month": 7,
+      "source": "Collective Labour Agreement 2026-2028, article 4 (fictional)",
+      "text": "The annual raise equals 70% of the official inflation rate, never less than 7%, effective 1 July."
+    },
+    "severance": {
+      "months_per_year_of_service": 2,
+      "source": "HR policy, based on Egyptian labour law (illustrative)",
+      "text": "Employees dismissed for economic reasons receive two months' pay per year of service."
+    },
+    "dismissal_notice": {
+      "days": 30,
+      "source": "Collective Labour Agreement 2026-2028, article 9 (fictional)",
+      "text": "Collective dismissals require 30 days' consultation with the union and notice to the labour office."
+    },
+    "minimum_wage": {
+      "egp_per_month": 7000,
+      "source": "National private-sector minimum wage (illustrative)",
+      "text": "The production entry grade is paid close to the national minimum wage."
+    }
+  }
+}

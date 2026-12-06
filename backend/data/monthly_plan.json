@@ -1,0 +1,20 @@
+{
+  "_note": "Fictional 2027 month-by-month plan. Sales seasonality averages 1.0; payment months come from the loan contracts.",
+  "year": 2027,
+  "months": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+  "sales_seasonality": [1.10, 1.20, 1.05, 0.95, 1.00, 1.05, 1.00, 0.90, 0.85, 0.95, 0.95, 1.00],
+  "seasonality_note": "Pre-Ramadan stocking peaks in January and February (Ramadan 2027 starts around 8 February); slow late summer.",
+  "collection_lag_months": 2,
+  "supplier_payment_lag_months": 1,
+  "usd_interest_months": [3, 6, 9, 12],
+  "usd_repayment_months": [12],
+  "tax_payment_months": [3, 6, 9, 12],
+  "capex_share_by_month": [0, 0, 0.15, 0.15, 0, 0, 0.2, 0, 0.2, 0, 0.3, 0],
+  "one_off_month": 2,
+  "sources": {
+    "usd_interest_months": "USD Term Loan Agreement 4.2: interest every three months",
+    "usd_repayment_months": "USD Term Loan Agreement 5.1: annual instalment on 31 December",
+    "tax_payment_months": "Quarterly advance tax payments (illustrative)",
+    "collection_lag_months": "Customers pay in about 60 days (customer book)"
+  }
+}

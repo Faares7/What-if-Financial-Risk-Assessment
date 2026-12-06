@@ -105,6 +105,43 @@ question ─► Parser ──┤                                      ├─► 
 
 **Worked example:** "USD/EGP → 70". Internal Context finds Supplier §5.3 (50% sharing above 10%), so the effective cost rise is 25% instead of 40%: **+63M instead of +101M**. The engine computes the KPIs and finds the DSCR breach. The review cites USD Loan §7.2 and the cross-default in §11.3. Synthesis proposes "+10% price (cap) + credit line", and the engine re-run shows the actual DSCR it reaches.
 
+### 4b. Version 2: richer data + a team of specialist agents (built after Phase 6)
+
+**Principle:** all data goes to the calculator (exact, never loses focus); each AI agent reads only its own slice plus the calculator's results for its area, so prompts stay small and the 7B model stays accurate.
+
+```
+ question ─► ① Question agent (AI) ─► ② Context (Python: contract rules, live FX, data files)
+                                              │
+                         ③ Calculator (Python): all data, month by month, knock-on effects, break-even points
+                                              │
+                         Router (Python rules) picks who is needed
+             ┌───────────────┬────────────────┼─────────────────┬──────────────────┐
+       Workforce agent  Customers & suppliers  Treasury agent   Contracts agent   (Market agent ran in ②)
+        (HR file)          (customer/supplier    (monthly cash,   (5 contracts,
+                            books, products)      loans, break-even) RAG, citations)
+             └───────────────┴────────────────┼─────────────────┴──────────────────┘
+                         Python checks every finding (numbers from its data, source from its list)
+                                              │
+                         ⑥ CFO brief agent (reads only the checked findings) ─► ⑦ option re-test (Python)
+```
+
+**New data files** (`backend/data/`, fictional, checked at startup against `company.json` totals by `engine/checks.py`):
+
+| File | Holds | Used by the calculator for |
+|---|---|---|
+| `workforce.json` | 5 departments: headcount, salary cost, tenure, spare capacity; union raise, severance, notice rules | staff cuts by department (saving after 1 month notice, severance, lost output beyond spare capacity); union raise knock-on |
+| `customers.json` | top 15 customers + others: share of sales, payment days, contract end, overdue | "lose customer X": sales gone, new average payment days |
+| `suppliers.json` | suppliers with backup, premium, ramp-up weeks; stock cover | "supplier X fails": backup premium, weeks without supply, loss of the FX clause |
+| `products.json` | 4 product lines: margin, imported content, capacity | Commercial agent only |
+| `monthly_plan.json` | seasonality, collection/payment lags, interest/repayment/tax months, capex timing | month-by-month cash; the minimum-cash promise is now checked every month ("at all times", 7.1(c)) |
+| `history.json` | 2016 and 2024 devaluations, past results, FX→inflation pass-through | knock-on: dollar → inflation → union raise and local prices |
+
+New contract rule used by the calculator: supplier minimum volume (Raw Material Supply Agreement 8.2, 15% fee below 80% of forecast).
+
+**Break-even finder** (`engine/breakeven.py`): bisection over the calculator for the dollar rate, units sold, Egypt interest rate and material prices: how far each can move before a promise breaks, or must move to fix one.
+
+**Typed question time:** about 45-60 s (the router skips specialists that are not needed). Saved examples stay instant.
+
 ---
 
 ## 5. Feedback loop
@@ -163,6 +200,8 @@ docs/contracts/*.pdf       generated "scanned" PDFs
 2. "What if USD/EGP jumps from 50 to 70?" → the assumptions panel shows the supplier FX-sharing clause softening the hit → DSCR breach + clause citation
 3. Add the constraint "max 10% price increase" → rerun; the mitigations change and are re-checked by the engine
 4. Free-form combined shock typed live
+5. (v2) "Lose biggest customer" → router skips the Workforce agent; Treasury agent shows December below the minimum cash
+6. (v2) "Cut production staff" → saving vs severance and lost output; break-even table ("dollar can only reach ~54.65; today it is ~53.9")
 
 ---
 

@@ -40,6 +40,17 @@
     }
   },
 
+  "supplier_min_volume": {
+    "min_pct_of_forecast": 80,
+    "fee_pct": 15,
+    "supplier": "Orion Polymers Trading FZE",
+    "source": {
+      "doc": "Raw Material Supply Agreement",
+      "clause": "8.2",
+      "quote": "If the Buyer purchases less than the minimum volume, it shall pay a shortfall fee equal to fifteen percent (15%) of the value of the shortfall."
+    }
+  },
+
   "covenants": [
     {
       "id": "dscr_min",
@@ -68,7 +79,7 @@
     {
       "id": "min_cash",
       "name": "Minimum cash balance",
-      "metric": "cash_end",
+      "metric": "cash_low",
       "op": ">=",
       "threshold": 50,
       "source": {

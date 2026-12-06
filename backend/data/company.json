@@ -5,7 +5,8 @@
   "market": {
     "usd_egp": 50.0,
     "egp_policy_rate_pct": 20.0,
-    "usd_base_rate_pct": 4.3
+    "usd_base_rate_pct": 4.3,
+    "inflation_pct": 13.0
   },
 
   "income": {

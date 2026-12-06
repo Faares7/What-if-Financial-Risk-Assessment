@@ -10,7 +10,8 @@ import re
 from pydantic import ValidationError
 
 from app.engine import items as books
-from app.engine.models import Company, ItemChange, Shock
+from app.engine.entities import find_customer, find_departments, find_supplier
+from app.engine.models import Company, ItemChange, Shock, StaffChange
 from app.llm import chat
 
 LEVERS = {
@@ -43,10 +44,18 @@ SCHEMA = {
                            "mode": {"type": "string", "enum": ["pct", "add", "set"]},
                            "value": {"type": "number"}},
             "required": ["item", "mode", "value"]}},
+        "lost_customers": {"type": "array", "items": {"type": "string"}},
+        "failed_suppliers": {"type": "array", "items": {"type": "string"}},
+        "staff_changes": {"type": "array", "items": {
+            "type": "object",
+            "properties": {"department": {"type": "string"},
+                           "mode": {"type": "string", "enum": ["pct", "people"]},
+                           "value": {"type": "number"}},
+            "required": ["department", "mode", "value"]}},
         "assumptions": {"type": "array", "items": {"type": "string"}},
         "unsupported": {"type": "array", "items": {"type": "string"}},
     },
-    "required": [*LEVERS, "changes", "assumptions", "unsupported"],
+    "required": [*LEVERS, "changes", "lost_customers", "failed_suppliers", "staff_changes", "assumptions", "unsupported"],
 }
 
 ESTIMATE_SCHEMA = {
@@ -64,11 +73,29 @@ ESTIMATE_SCHEMA = {
 def _system(company: Company, live_fx: float) -> str:
     m = company.market
     levers = "\n".join(f"- {k}: {d}" for k, d in LEVERS.items())
+    item_list = "\n".join(f"- {k}: {it['label']} (today {books.size(company, k):,.4g} {it['unit']})"
+                          for k, it in books.ITEMS.items())
+    customers = ", ".join(f"{c.name} ({c.share_pct:g}% of sales)" for c in company.customers[:8] if not c.is_group)
+    suppliers = ", ".join(f"{x.name} ({x.material})" for x in (company.suppliers.suppliers if company.suppliers else [])
+                          if not x.is_group)
+    departments = ", ".join(f"{d.id} ({d.name}, {d.headcount} people)"
+                            for d in (company.workforce.departments if company.workforce else []))
     return f"""You translate a CFO's what-if question into numbers for a financial calculator.
 Fill ONLY the fields the question changes; use null for everything else.
 
-Fields:
+Main fields:
 {levers}
+
+"changes": any OTHER number in the company's books, as a list of {{item, mode, value}}.
+mode "pct" = change by value percent, "add" = change by value (in the item's unit), "set" = new value.
+Items:
+{item_list}
+
+Company entities (use these for events about specific customers, suppliers or staff):
+- "lost_customers": names of customers the company loses. Top customers: {customers}. "biggest customer" -> ["biggest"].
+- "failed_suppliers": names of suppliers that fail or stop delivering. Suppliers: {suppliers}. "main supplier" -> ["main"].
+- "staff_changes": list of {{department, mode, value}}. Departments: {departments}, or "all".
+  mode "pct" = change headcount by value percent (negative = cut), "people" = change by value people (negative = cut).
 
 Current values (baseline):
 - Budget USD/EGP rate: {m.usd_egp}  (today's live market rate: {live_fx:.2f})
@@ -102,9 +129,13 @@ A: {{...all main fields null, "changes": [{{"item": "tax_rate", "mode": "set", "
 Q: What if capex rises by 50 million and the credit line limit is cut by 20%?
 A: {{...all main fields null, "changes": [{{"item": "capex", "mode": "add", "value": 50}}, {{"item": "credit_limit", "mode": "pct", "value": -20}}], "assumptions": [], "unsupported": []}}
 Q: What if our main supplier goes bankrupt?
-A: {{...all main fields null, "changes": [], "assumptions": [], "unsupported": ["Main supplier bankruptcy (no numbers given)"]}}
-Q: What if we lose our biggest customer?
-A: {{...all main fields null, "changes": [], "assumptions": [], "unsupported": ["Losing the biggest customer (no numbers given)"]}}"""
+A: {{...all main fields null, "changes": [], "failed_suppliers": ["main"], "assumptions": [], "unsupported": []}}
+Q: What if we lose our biggest customer and the dollar rises 10%?
+A: {{"usd_egp_change_pct": 10, ...others null, "changes": [], "lost_customers": ["biggest"], "assumptions": [], "unsupported": []}}
+Q: What if we lay off 10% of production staff and 8 people in admin?
+A: {{...all main fields null, "changes": [], "staff_changes": [{{"department": "production", "mode": "pct", "value": -10}}, {{"department": "admin", "mode": "people", "value": -8}}], "assumptions": [], "unsupported": []}}
+Q: What if a cyberattack shuts down our IT systems?
+A: {{...all main fields null, "changes": [], "lost_customers": [], "failed_suppliers": [], "staff_changes": [], "assumptions": [], "unsupported": ["Cyberattack on IT systems (no numbers given)"]}}"""
 
 
 PCT_LABELS = {"volume_change_pct": "Units sold", "price_change_pct": "Our selling prices",
@@ -128,6 +159,18 @@ def describe_shock(shock: Shock, company: Company) -> list[str]:
             out.append(f"{label} {v:+g}%")
     if shock.dso_change_days:
         out.append(f"Customers pay {shock.dso_change_days:+g} days {'later' if shock.dso_change_days > 0 else 'earlier'}")
+    for name in shock.lost_customers:
+        c = find_customer(company, name)
+        out.append(f"Customer lost: {c.name} ({c.share_pct:g}% of sales, pays in {c.pay_days:g} days)")
+    for name in shock.failed_suppliers:
+        x = find_supplier(company, name)
+        out.append(f"Supplier fails: {x.name} ({x.material}, {x.share_pct:g}% of {x.group} materials) "
+                   f"-> backup {x.backup.name}, {x.backup.price_premium_pct:g}% dearer, ready in {x.backup.ramp_up_weeks:g} weeks")
+    for ch in shock.staff_changes:
+        deps = find_departments(company, ch.department)
+        heads = sum(d.headcount for d in deps)
+        name = deps[0].name if len(deps) == 1 else "All departments"
+        out.append(f"Staff: {name} {ch.pct:+.3g}% ({round(heads * ch.pct / 100):+d} people)")
     return out + books.describe(company, shock.changes)
 
 
@@ -251,6 +294,65 @@ def _estimate(question: str, parts: list[str], company: Company, already: list[s
         return []
 
 
+CUSTOMER_WORDS = r"customer|client|distributor|buyer|account|retailer|stops? buying|stops? ordering|leaves us"
+SUPPLIER_WORDS = r"supplier|vendor|source|deliver|resin|polymer|carton|additive|raw material"
+STAFF_WORDS = r"staff|employee|worker|headcount|lay ?off|fire|firing|redundan|job|people|workforce|hire|hiring|recruit|team|department"
+CUT_WORDS = r"cut|lay ?off|fire|firing|reduc|redundan|let go|dismiss|lose|shed"
+
+
+def _named(entity_name: str, q: str) -> bool:
+    """True if a distinctive word of the entity's name appears in the question."""
+    words = {w for w in re.findall(r"[a-z]+", entity_name.lower()) if len(w) >= 4} - {"trading", "company", "group"}
+    return any(re.search(rf"\b{w}\b", q) for w in words)
+
+
+def _covered(part: str, entities: dict) -> bool:
+    """An 'unsupported' part that the company's own data already answers needs no AI estimate."""
+    p = part.lower()
+    return bool((entities["failed_suppliers"] and (re.search(SUPPLIER_WORDS, p) or
+                                                   any(_named(n, p) for n in entities["failed_suppliers"])))
+                or (entities["lost_customers"] and (re.search(CUSTOMER_WORDS, p) or
+                                                    any(_named(n, p) for n in entities["lost_customers"])))
+                or (entities["staff_changes"] and re.search(STAFF_WORDS, p)))
+
+
+def _check_entities(raw: dict, question: str, company: Company) -> tuple[dict, list[str]]:
+    """Customers, suppliers and departments must exist in the company's books and be named in the question."""
+    q, notes = question.lower(), []
+    out = {"lost_customers": [], "failed_suppliers": [], "staff_changes": []}
+    for name in raw.get("lost_customers") or []:
+        c = find_customer(company, name)
+        c = c if c and (re.search(CUSTOMER_WORDS, q) or _named(c.name, q)) else None
+        if c and c.name not in out["lost_customers"]:
+            out["lost_customers"].append(c.name)
+        elif not c:
+            notes.append(f"Ignored lost customer '{name}': not found in the customer book or not in the question")
+    for name in raw.get("failed_suppliers") or []:
+        x = find_supplier(company, name)
+        x = x if x and (re.search(SUPPLIER_WORDS, q) or _named(x.name, q)) else None
+        if x and x.name not in out["failed_suppliers"]:
+            out["failed_suppliers"].append(x.name)
+        elif not x:
+            notes.append(f"Ignored failed supplier '{name}': not found in the supplier book or not in the question")
+    for ch in raw.get("staff_changes") or []:
+        dept, mode, value = ch.get("department", "all"), ch.get("mode", "pct"), ch.get("value")
+        deps = find_departments(company, dept)
+        if value is None or not deps or not re.search(STAFF_WORDS, q):
+            notes.append(f"Ignored staff change '{dept}': department not found or staff not mentioned")
+            continue
+        if not _number_ok("pct", value, question):
+            notes.append(f"Ignored staff change {value:g} in {dept}: that number is not in the question")
+            continue
+        if re.search(CUT_WORDS, q) and value > 0 and not re.search(r"hire|hiring|recruit|add", q):
+            value = -value                                   # "cut 10%" means a reduction
+        if mode == "people":
+            value = value / sum(d.headcount for d in deps) * 100
+        value = max(-90.0, min(100.0, value))
+        dep_id = deps[0].id if len(deps) == 1 else "all"
+        out["staff_changes"].append(StaffChange(department=dep_id, pct=round(value, 3)))
+    return out, notes
+
+
 def _apply_estimates(raw: list, fields: dict, changes: list[ItemChange], company: Company) -> list[dict]:
     """Events with no numbers (e.g. 'supplier goes bankrupt'): the AI proposed moderate moves.
     Python caps their size, never overrides a number the question gave, and labels each one."""
@@ -320,11 +422,19 @@ def parse_question(question: str, company: Company, live_fx: float) -> dict:
         ignored += number_notes
         changes, change_notes = _check_changes(raw.get("changes"), question, company)
         ignored += change_notes
+        entities, entity_notes = _check_entities(raw, question, company)
+        ignored += entity_notes
+        # The AI often also writes the customer's share as "units sold" or the supplier premium as "material
+        # prices"; the company data already covers those, so these dropped guesses are not worth showing.
+        covered = (["Units sold"] if entities["lost_customers"] or entities["failed_suppliers"] else []) + \
+                  (["Raw material prices"] if entities["failed_suppliers"] else [])
+        ignored = [n for n in ignored if not any(f"'{c}'" in n for c in covered)]
         try:
             if fields["usd_egp_rate"] is not None and fields["usd_egp_rate"] < 10:
                 raise ValueError("usd_egp_rate must be the full exchange rate (EGP per USD), not a percentage")
-            unsupported = [u for u in raw.get("unsupported", []) if u]
-            nothing = not any(v is not None for v in fields.values()) and not changes
+            unsupported = [u for u in raw.get("unsupported", []) if u and not _covered(u, entities)]
+            nothing = (not any(v is not None for v in fields.values()) and not changes
+                       and not any(entities.values()))
             if nothing and not unsupported and error is None:
                 raise ValueError("you filled nothing. Check the Items list: most questions map to 'changes'")
             if nothing and not unsupported:
@@ -338,7 +448,11 @@ def parse_question(question: str, company: Company, live_fx: float) -> dict:
                     ignored.append(f"{k} {fields[k]:g}% would mean zero; the calculator uses -95% instead")
                     fields[k] = -95.0
             fields, conversions = _to_shock_fields(fields, company, question)
-            shock = Shock(**fields, changes=changes)
+            if (entities["staff_changes"] and fields.get("wage_change_pct") is not None
+                    and not re.search(r"salar|wage|pay\b|payroll|raise|bonus", question.lower())):
+                ignored.append(f"Ignored 'Salaries' = {fields['wage_change_pct']:g}: the staff change already covers it")
+                fields["wage_change_pct"] = None
+            shock = Shock(**fields, changes=changes, chain_effects=True, **entities)
         except (ValidationError, ValueError) as e:
             error = str(e).splitlines()[0]
             continue

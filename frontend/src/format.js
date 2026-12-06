@@ -16,6 +16,7 @@ export const KPI = {
   leverage: { fmt: ratio, up: false, term: 'Leverage' },
   free_cash_flow: { fmt: money, up: true, term: 'Free cash flow' },
   cash_end: { fmt: money, up: true },
+  cash_low: { fmt: money, up: true },
   liquidity: { fmt: money, up: true, term: 'Liquidity' },
   runway_months: { fmt: months, up: true, term: 'Runway' },
 }
@@ -35,5 +36,8 @@ export const GLOSSARY = {
   Liquidity: 'Cash in the bank plus credit lines we can still draw.',
   Runway: 'How many months the cash and unused credit would last at the current rate of cash burn.',
   'Free cash flow': 'Cash left at the end of the year after paying costs, taxes, investments and all loan payments.',
+  'Break-even': 'The point where things tip over: how far a number (like the dollar rate) can move before a loan promise breaks.',
+  'Knock-on': 'A chain reaction the calculator applies automatically, e.g. a dearer dollar pushes up inflation, which pushes up the union pay raise.',
+  Severance: 'One-off payment to employees who are let go, set by labour law and the company HR policy.',
   'Basis points': 'Bankers’ unit for interest rates: 100 basis points = 1%.',
 }

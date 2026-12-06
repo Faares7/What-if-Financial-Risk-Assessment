@@ -7,6 +7,8 @@ SYSTEM = """You are the Synthesis agent writing for a CFO. All numbers were calc
 Write:
 1. "headline": one sentence, the single most important finding.
 2. "brief": 3-4 short sentences in plain English a non-finance person understands. Use only numbers from the input.
+   Bring together the most important point from each specialist (workforce, customers & suppliers, treasury),
+   for example the tightest cash month, the staff impact, or the customer/supplier exposure.
 3. "mitigations": 2 or 3 concrete options. Each option has a title, a one-sentence description, and "levers":
    the numeric changes the option makes, so software can re-test it:
    - price_change_pct: raise our selling prices by this percent
@@ -57,7 +59,7 @@ def _kpi_lines(comparison: list[dict]) -> list[str]:
 
 
 def synthesize(understood, assumptions, comparison, shocked: Result, red_flags, market_notes,
-               constraints, terms) -> dict:
+               constraints, terms, findings=None) -> dict:
     breaches = [f"- BROKEN: {c['name']} must be {c['op']} {c['threshold']}, scenario gives "
                 f"{'n/a' if c['value'] is None else round(c['value'], 2)} ({c['source']['doc']} {c['source']['clause']})"
                 for c in shocked.covenants if not c["ok"]]
@@ -76,6 +78,7 @@ def synthesize(understood, assumptions, comparison, shocked: Result, red_flags, 
         "Broken loan promises:", *(breaches or ["- none"]),
         f"Interest penalty triggered: {'yes' if shocked.step_up_triggered else 'no'}",
         "Red flags from contracts:", *(flags or ["- none"]),
+        "Findings from the specialist team (already checked):", *([f"- {f}" for f in findings or []] or ["- none"]),
         "Market notes:", *([f"- {n}" for n in market_notes] or ["- none"]),
         "Contract rules for options:", *(rules or ["- none"]),
         "CFO constraints (must respect):", *cfo,

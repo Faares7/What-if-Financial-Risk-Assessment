@@ -1,0 +1,13 @@
+{
+  "_note": "Fictional product lines. Shares of sales add up to 100; the sales-weighted margin and imported content match the company totals (about 40% gross margin, about 70% of materials imported).",
+  "products": [
+    {"name": "Food packaging films", "share_pct": 45, "gross_margin_pct": 38, "imported_content_pct": 80, "capacity_used_pct": 92,
+     "note": "Biggest line; almost full"},
+    {"name": "Pharma blister packaging", "share_pct": 20, "gross_margin_pct": 56, "imported_content_pct": 80, "capacity_used_pct": 85,
+     "note": "Highest margin; customers are slow to switch suppliers"},
+    {"name": "Household containers", "share_pct": 20, "gross_margin_pct": 30, "imported_content_pct": 55, "capacity_used_pct": 70,
+     "note": "Price-sensitive retail segment"},
+    {"name": "Industrial sacks", "share_pct": 15, "gross_margin_pct": 37, "imported_content_pct": 40, "capacity_used_pct": 65,
+     "note": "Lowest imported content; spare capacity"}
+  ]
+}

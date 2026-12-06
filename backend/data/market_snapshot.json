@@ -2,14 +2,29 @@
   "_note": "Fallback when offline. fx is a real reading from open.er-api.com; benchmarks are illustrative values for the demo, not live data.",
   "fx": {
     "usd_egp": 53.9218,
-    "as_of": "2026-12-06T00:02:31Z",
+    "as_of": "2026-12-06T00:02:31+00:00",
     "source": "open.er-api.com (saved snapshot)"
   },
   "benchmarks": {
-    "egypt_inflation_pct": {"value": 13.0, "source": "illustrative benchmark"},
-    "cbe_overnight_rate_pct": {"value": 20.0, "source": "illustrative benchmark (matches company baseline)"},
-    "sector_import_share_pct": {"value": 55, "source": "illustrative: typical share of imported inputs for Egyptian packaged-goods makers"},
-    "sector_gross_margin_pct": {"value": 34, "source": "illustrative peer average"},
-    "price_elasticity": {"value": -0.5, "source": "illustrative estimate: 1% price rise -> 0.5% fewer units sold"}
+    "egypt_inflation_pct": {
+      "value": 13.0,
+      "source": "illustrative benchmark"
+    },
+    "cbe_overnight_rate_pct": {
+      "value": 20.0,
+      "source": "illustrative benchmark (matches company baseline)"
+    },
+    "sector_import_share_pct": {
+      "value": 55,
+      "source": "illustrative: typical share of imported inputs for Egyptian packaged-goods makers"
+    },
+    "sector_gross_margin_pct": {
+      "value": 34,
+      "source": "illustrative peer average"
+    },
+    "price_elasticity": {
+      "value": -0.5,
+      "source": "illustrative estimate: 1% price rise -> 0.5% fewer units sold"
+    }
   }
 }

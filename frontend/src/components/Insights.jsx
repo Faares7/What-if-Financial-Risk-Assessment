@@ -4,8 +4,20 @@ import { Card, Citation, Collapsible, Severity, Status, Term } from './Basics.js
 
 export function Brief({ report }) {
   const c = report.risk_checks || {}
+  const total = report.covenants?.length || 0
+  const broken = (report.covenants || []).filter((x) => !x.ok).length
+  const level = broken === 0 ? 'safe' : broken === total ? 'critical' : 'serious'
   return (
-    <Card className="brief">
+    <Card className={`brief verdict-${level}`}>
+      <div className="verdict">
+        <span className="verdict-icon" aria-hidden="true">{broken === 0 ? '✓' : '✕'}</span>
+        <div>
+          <div className="verdict-big">
+            {broken === 0 ? `All ${total} loan promises kept` : `${broken} of ${total} loan promises broken`}
+          </div>
+          <div className="verdict-q">“{report.question}”</div>
+        </div>
+      </div>
       <p className="headline">{report.headline}</p>
       <p>{report.brief}</p>
       <div className="trust">
@@ -16,6 +28,14 @@ export function Brief({ report }) {
           Citations checked · {c.quotes_replaced || 0} quote(s) corrected · {(c.dropped_contradicting_calculator || 0) + (c.dropped_invalid_clause || 0)} claim(s) removed
         </span>
       </div>
+      {report.confidence && (
+        <div className="trust">
+          <span className={`confidence ${report.confidence.level}`}>
+            Confidence: {report.confidence.level === 'high' ? 'High' : report.confidence.level === 'medium' ? 'Medium' : 'Low'}
+          </span>
+          <span className="muted small">{report.confidence.reasons.join(' · ')}</span>
+        </div>
+      )}
     </Card>
   )
 }
@@ -100,6 +120,12 @@ export function Understood({ report, assumptions, onRerun, running }) {
       {report.understood.length > 0
         ? <ul className="understood">{report.understood.map((u) => <li key={u}>{u}</li>)}</ul>
         : <p className="muted">No number could be changed for this question.</p>}
+      {report.chain?.length > 0 && (
+        <div className="sub-block">
+          <div className="mini-title"><Term name="Knock-on">Knock-on effects (calculated)</Term></div>
+          <ul className="chain">{report.chain.map((c) => <li key={c}>{c}</li>)}</ul>
+        </div>
+      )}
       {report.estimates?.length > 0 && (
         <div className="banner warn">
           <div className="strong">Estimated by the AI</div>

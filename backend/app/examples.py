@@ -7,4 +7,6 @@ EXAMPLES = [
     {"label": "Combined shock", "question": "What if the pound loses 25%, interest rates rise 3% and sales fall 10%?"},
     {"label": "Debt +150%", "question": "What if the company debt increased by 150%?"},
     {"label": "Supplier bankrupt", "question": "What if our main supplier goes bankrupt?"},
+    {"label": "Lose biggest customer", "question": "What if we lose our biggest customer?"},
+    {"label": "Cut production staff", "question": "What if we lay off 10% of production staff?"},
 ]

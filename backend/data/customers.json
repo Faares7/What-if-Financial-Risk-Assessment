@@ -1,0 +1,21 @@
+{
+  "_note": "Fictional customer book. Shares of sales add up to 100; the sales-weighted payment days equal balance.dso_days in company.json.",
+  "customers": [
+    {"name": "Cairo Retail Distribution Co.", "share_pct": 18.0, "pay_days": 60, "contract_end": "2028-01-31", "risk": "B", "overdue_pct": 5, "note": "Main distributor (Distribution Agreement): price cap and 60-day payment terms"},
+    {"name": "Nile Foods Co.", "share_pct": 12.0, "pay_days": 75, "contract_end": "2027-06-30", "risk": "B", "overdue_pct": 10, "note": "Contract up for renewal mid-year"},
+    {"name": "Delta Beverages", "share_pct": 9.0, "pay_days": 45, "contract_end": "2027-12-31", "risk": "A", "overdue_pct": 0, "note": "Summer peak buyer"},
+    {"name": "Alex Pharma Packaging", "share_pct": 7.0, "pay_days": 90, "contract_end": "2027-09-30", "risk": "C", "overdue_pct": 30, "note": "Slow payer; 30% of its balance is overdue"},
+    {"name": "Sinai Dairy", "share_pct": 6.0, "pay_days": 60, "contract_end": "2027-03-31", "risk": "B", "overdue_pct": 5, "note": ""},
+    {"name": "Upper Egypt Distributors", "share_pct": 5.0, "pay_days": 75, "contract_end": "rolling", "risk": "C", "overdue_pct": 20, "note": "No written contract"},
+    {"name": "Red Sea Hotels Supply", "share_pct": 4.0, "pay_days": 30, "contract_end": "2027-12-31", "risk": "A", "overdue_pct": 0, "note": "Tourism-linked demand"},
+    {"name": "Gulf Export Partners (UAE)", "share_pct": 4.0, "pay_days": 45, "contract_end": "2027-12-31", "risk": "A", "overdue_pct": 0, "note": "Export customer, invoiced in US dollars"},
+    {"name": "Mansoura Home Care", "share_pct": 3.5, "pay_days": 60, "contract_end": "2027-12-31", "risk": "B", "overdue_pct": 0, "note": ""},
+    {"name": "Giza Snacks", "share_pct": 3.0, "pay_days": 60, "contract_end": "2027-06-30", "risk": "B", "overdue_pct": 0, "note": ""},
+    {"name": "Port Said Trading", "share_pct": 3.0, "pay_days": 45, "contract_end": "rolling", "risk": "B", "overdue_pct": 0, "note": ""},
+    {"name": "Fayoum Agro", "share_pct": 2.5, "pay_days": 60, "contract_end": "2027-12-31", "risk": "B", "overdue_pct": 0, "note": ""},
+    {"name": "Suez Chemicals", "share_pct": 2.5, "pay_days": 75, "contract_end": "2027-12-31", "risk": "B", "overdue_pct": 10, "note": ""},
+    {"name": "Ismailia Bakeries", "share_pct": 2.0, "pay_days": 45, "contract_end": "2027-12-31", "risk": "A", "overdue_pct": 0, "note": ""},
+    {"name": "Luxor Cosmetics", "share_pct": 2.0, "pay_days": 60, "contract_end": "2027-12-31", "risk": "B", "overdue_pct": 0, "note": ""},
+    {"name": "About 120 smaller customers", "share_pct": 16.5, "pay_days": 53.2, "contract_end": "various", "risk": "B", "overdue_pct": 5, "note": "Many small accounts", "is_group": true}
+  ]
+}
