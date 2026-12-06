@@ -1,57 +1,91 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import { getHealth, streamScenario } from './api.js'
+import { Card, Term } from './components/Basics.jsx'
+import { Brief, Market, Mitigations, RedFlags, Trace, Understood } from './components/Insights.jsx'
+import { Covenants, ImpactChart, KpiTiles } from './components/Numbers.jsx'
+import Progress from './components/Progress.jsx'
+import QuestionBar from './components/QuestionBar.jsx'
 
-// Phase 1: a system-status screen. The dashboard is built on top of this in Phase 5.
 export default function App() {
   const [health, setHealth] = useState(null)
+  const [running, setRunning] = useState(false)
+  const [done, setDone] = useState({})
+  const [elapsed, setElapsed] = useState(null)
+  const [report, setReport] = useState(null)
   const [error, setError] = useState(null)
+  const last = useRef({ question: '', overrides: {} })
 
-  const load = () => {
-    setError(null)
-    fetch('/api/health')
-      .then((r) => (r.ok ? r.json() : Promise.reject(new Error(`HTTP ${r.status}`))))
-      .then(setHealth)
-      .catch((e) => setError(e.message))
+  useEffect(() => { getHealth().then(setHealth).catch(() => setHealth(false)) }, [])
+
+  const run = async (question, overrides = {}) => {
+    last.current = { question, overrides }
+    setRunning(true); setDone({}); setError(null); setElapsed(null)
+    const t0 = performance.now()
+    try {
+      await streamScenario({ question, overrides }, (ev) => {
+        if (ev.type === 'step') setDone((d) => ({ ...d, [ev.step]: ev.seconds ?? 0 }))
+        else if (ev.type === 'report') setReport(ev.report)
+        else if (ev.type === 'error') setError(ev.message)
+      })
+    } catch (e) {
+      setError(e.message)
+    } finally {
+      setElapsed((performance.now() - t0) / 1000)
+      setRunning(false)
+    }
   }
 
-  useEffect(load, [])
+  const ready = health && health.backend === 'ok' && health.ollama
 
   return (
     <main className="page">
-      <header>
-        <h1>What-If Financial Simulator</h1>
-        <p className="sub">Delta Nile Manufacturing (fictional) · stress-testing dashboard</p>
+      <header className="top">
+        <div>
+          <h1>What-If Financial Simulator</h1>
+          <p className="sub">Delta Nile Manufacturing (fictional) · stress test in plain English · runs fully on this laptop</p>
+        </div>
+        <span className={`health ${ready ? 'ok' : 'bad'}`} title={health ? JSON.stringify(health.models) : ''}>
+          {health == null ? 'Checking…' : ready ? '● AI ready (local)' : '● AI offline'}
+        </span>
       </header>
 
-      <section className="card">
-        <div className="card-head">
-          <h2>System status</h2>
-          <button onClick={load}>Refresh</button>
-        </div>
-        {error && <p className="bad">Backend not reachable: {error}</p>}
-        {!health && !error && <p>Checking…</p>}
-        {health && (
-          <ul className="status">
-            <Row label="Backend API" ok={health.backend === 'ok'} />
-            <Row label="Ollama (local AI)" ok={health.ollama} />
-            {Object.entries(health.models).map(([name, ok]) => (
-              <Row key={name} label={`Model: ${name}`} ok={ok} />
-            ))}
-            <li>
-              <span>Mode</span>
-              <span>{health.offline_mode ? 'Offline (saved market data)' : 'Online (live market data)'}</span>
-            </li>
-          </ul>
-        )}
-      </section>
-    </main>
-  )
-}
+      <QuestionBar onRun={(q) => run(q)} running={running} />
 
-function Row({ label, ok }) {
-  return (
-    <li>
-      <span>{label}</span>
-      <span className={ok ? 'good' : 'bad'}>{ok ? '● ready' : '● missing'}</span>
-    </li>
+      {(running || elapsed != null) && (
+        <Card title="Pipeline" subtitle="Agents → calculator → agents">
+          <Progress done={done} active={running} elapsed={running ? null : elapsed} />
+        </Card>
+      )}
+
+      {error && <div className="banner bad-banner">Something went wrong: {error}</div>}
+
+      {report && (
+        <div className={`results ${running ? 'stale' : ''}`}>
+          <div className="col-main">
+            <Brief report={report} />
+            <KpiTiles comparison={report.comparison} />
+            <Covenants covenants={report.covenants} comparison={report.comparison} stepUp={report.step_up_triggered} />
+            <ImpactChart comparison={report.comparison} />
+            <RedFlags flags={report.red_flags} />
+            <Mitigations items={report.mitigations} />
+          </div>
+          <aside className="col-side">
+            <Understood key={report.question + JSON.stringify(report.assumptions)} report={report}
+                        assumptions={report.assumptions} running={running}
+                        onRerun={(ov) => run(last.current.question, { ...last.current.overrides, ...ov })} />
+            <Market market={report.market} />
+            <Trace trace={report.trace} />
+          </aside>
+        </div>
+      )}
+
+      {!report && !running && (
+        <Card className="empty">
+          <p>Ask a question above, or pick an example. The AI reads the question, the <Term name="Covenant">loan contracts</Term> and
+            the market; a calculator computes every number; then the AI explains the damage with exact contract citations
+            and proposes options that the calculator re-tests.</p>
+        </Card>
+      )}
+    </main>
   )
 }

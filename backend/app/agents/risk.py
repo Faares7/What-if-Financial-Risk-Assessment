@@ -7,6 +7,8 @@
    A wrong quote is replaced by the clause's real text; a made-up clause is dropped.
 5. Backstop: every broken loan promise gets a red flag even if the AI forgot it.
 """
+import re
+
 from app.engine.models import Shock
 from app.engine.simulate import Result
 from app.llm import chat
@@ -129,7 +131,8 @@ def review(shock: Shock, understood: list[str], baseline: Result, shocked: Resul
             quotes_fixed += 1
         else:
             fixed = False
-        flags.append({"title": f["title"], "severity": f["severity"], "explanation": f["explanation"],
+        explanation = _real_refs(f["explanation"], ids)
+        flags.append({"title": _real_refs(f["title"], ids), "severity": f["severity"], "explanation": explanation,
                       "doc": clause["doc"], "clause": clause["clause"], "page": clause["page"],
                       "quote": quote, "quote_replaced": fixed, "source": "ai"})
 
@@ -151,6 +154,14 @@ def review(shock: Shock, understood: list[str], baseline: Result, shocked: Resul
     return {"red_flags": flags, "clauses_considered": len(clauses),
             "checks": {"dropped_invalid_clause": dropped, "quotes_replaced": quotes_fixed,
                        "dropped_contradicting_calculator": contradictions, "dropped_duplicates": duplicates}}
+
+
+def _real_refs(text: str, ids: dict) -> str:
+    """Replace the internal clause labels (C1, [C2]) the AI sometimes writes with real clause numbers."""
+    def sub(m):
+        c = ids.get(f"C{m.group(1)}")
+        return f"{c['doc']} clause {c['clause']}" if c else m.group(0)
+    return re.sub(r"(?i)(?:\bclause\s+)?\[?\bC(\d+)\b\]?", sub, text)
 
 
 METRIC_WORDS = {
