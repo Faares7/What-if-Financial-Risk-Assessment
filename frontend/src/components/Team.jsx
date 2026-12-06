@@ -35,10 +35,15 @@ export function Team({ team = {} }) {
                     <span className="tag" title={f.source_checked ? 'Source checked' : 'The AI named an unknown source; shown as calculator results'}>
                       {f.source_checked ? '✓ ' : ''}{f.source}
                     </span>
+                    {f.auto && <span className="muted small">Written by the software: the AI's findings did not pass the checks</span>}
                   </li>
                 ))}
               </ul>
-              {a.dropped > 0 && <div className="muted small">{a.dropped} finding(s) removed by the checks.</div>}
+              {a.dropped > 0 && (
+                <div className="muted small" title={(a.removed || []).map((x) => `${x.why}: ${x.text}`).join('\n\n')}>
+                  {a.dropped} AI finding(s) removed by the checks (hover to see why).
+                </div>
+              )}
             </div>
           )
         })}

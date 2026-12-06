@@ -36,6 +36,11 @@ def apply_demand(shock: Shock, elasticity: float) -> tuple[Shock, str | None]:
     return shock, None
 
 
+# Realistic limits for what one option can achieve (the AI sometimes copies a break-even number as a lever).
+LIMITS = {"input_cost_change_pct": (-10.0, "material prices"), "wage_change_pct": (-10.0, "salaries"),
+          "overheads_change_pct": (-20.0, "factory overheads"), "capex_change_pct": (-50.0, "investment spending")}
+
+
 def check_mitigations(mitigations: list[dict], shock: Shock, company: Company, terms: ContractTerms,
                       constraints: list[dict], elasticity: float, base_credit: float) -> list[dict]:
     cap, cap_source = price_cap(terms, constraints)
@@ -52,6 +57,10 @@ def check_mitigations(mitigations: list[dict], shock: Shock, company: Company, t
                 notes.append(f"Read as material costs {p:g}% (as the option's text says), not a price cut")
             else:
                 notes.append(f"Ignored a {p:g}% price cut: lowering prices does not help here")
+        for key, (floor, what) in LIMITS.items():
+            if lv.get(key) is not None and lv[key] < floor:
+                notes.append(f"Cut in {what} limited from {lv[key]:g}% to {floor:g}% (a bigger cut is not realistic for one option)")
+                lv[key] = floor
         price = lv.get("price_change_pct", 0.0)
         already = shock.price_change_pct or 0.0
         if cap is not None and price and already + price > cap:
@@ -66,19 +75,24 @@ def check_mitigations(mitigations: list[dict], shock: Shock, company: Company, t
             out.append({**m, "numeric": False, "notes": notes, "result": None})
             continue
 
+        # Levers change the company's own cost lines, ON TOP of the scenario. They must not replace the scenario's
+        # fields: that would switch off knock-on effects (the union raise, local price rises) and flatter the option.
         extra = [ItemChange(item=item, mode="pct", value=max(-100.0, lv[key]))
-                 for key, item in (("capex_change_pct", "capex"), ("overheads_change_pct", "factory_overheads"))
+                 for key, item in (("capex_change_pct", "capex"), ("overheads_change_pct", "factory_overheads"),
+                                   ("input_cost_change_pct", "imported_materials"), ("input_cost_change_pct", "local_materials"))
                  if lv.get(key)]
         new = shock.model_copy(update={
             "changes": [*shock.changes, *extra],
             "price_change_pct": (already + price) or None,
             "volume_change_pct": demand_volume(shock, price, elasticity),
-            "input_cost_change_pct": ((shock.input_cost_change_pct or 0) + lv.get("input_cost_change_pct", 0)) or None,
-            "wage_change_pct": ((shock.wage_change_pct or 0) + lv.get("wage_change_pct", 0)) or None,
         })
+        option_company = company
+        if lv.get("wage_change_pct"):
+            option_company = company.model_copy(deep=True)
+            option_company.income.wages *= 1 + lv["wage_change_pct"] / 100
         if price:
             notes.append(f"Assumes units sold change {elasticity * price:+.1f}% because of the price rise (elasticity {elasticity:g})")
-        r = simulate(company, terms, new, extra_credit_line=base_credit + credit)
+        r = simulate(option_company, terms, new, extra_credit_line=base_credit + credit)
         out.append({
             **m, "levers_applied": {"price_change_pct": price or None, "extra_credit_line": credit or None,
                                     "input_cost_change_pct": lv.get("input_cost_change_pct"),

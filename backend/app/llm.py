@@ -7,7 +7,7 @@ import ollama
 from app import config
 
 _client = ollama.Client(host=config.OLLAMA_HOST)
-KEEP_ALIVE = "30m"   # keep the model loaded in GPU memory between calls
+KEEP_ALIVE = "4h"    # keep the model loaded in GPU memory between calls (covers a long wait before the panel slot)
 
 
 def chat(system: str, user: str, schema: Optional[dict] = None, temperature: float = 0.0,

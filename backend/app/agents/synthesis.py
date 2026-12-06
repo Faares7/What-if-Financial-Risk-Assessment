@@ -1,5 +1,5 @@
 """Synthesis agent: executive brief + 2-3 mitigation options expressed as counter-shocks (re-checked by the calculator)."""
-from app.agents.grounding import allowed_numbers, unknown_numbers
+from app.agents.grounding import allowed_numbers, cash_contradicts, clean_sentences, promises_contradict, unknown_numbers
 from app.engine.simulate import Result
 from app.llm import chat
 
@@ -14,10 +14,12 @@ Write:
    - price_change_pct: raise our selling prices by this percent
    - extra_credit_line: arrange a new credit line of this many EGP millions
    - input_cost_change_pct: negotiate raw material prices down (negative percent)
-   - wage_change_pct: change salaries (negative = cut)
+   - wage_change_pct: change ALL staff salaries in every department (negative = cut)
    - capex_change_pct: change investment spending (negative = postpone / cut investments)
    - overheads_change_pct: change factory overheads (negative = cost savings)
    Use null for levers an option does not use. An option may combine several levers.
+   Keep levers realistic: material prices at most -10%, salaries at most -10%, overheads at most -20%.
+   The description must mention every lever the option uses, and nothing else.
    A purely non-numeric option (e.g. negotiate a waiver with the bank) has all levers null.
 Respect every CFO constraint and contract rule. Prefer options that fix the broken loan promises.
 If loan promises are broken, one option must be requesting a waiver from the lender (USD Term Loan Agreement 12.1).
@@ -92,6 +94,22 @@ def synthesize(understood, assumptions, comparison, shocked: Result, red_flags, 
         if not bad:
             break
         user += f"\n\n(Your previous brief used numbers not in the input: {bad}. Use only input numbers.)"
-    out["number_check"] = {"ok": not bad, "unknown_numbers": bad}
+    # Last line of defence: drop sentences that still use numbers the AI made up, or that contradict the calculator.
+    n_broken = sum(1 for c in shocked.covenants if not c["ok"])
+    low = min((m["cash"] for m in shocked.monthly), default=None)
+    floor = next((c["threshold"] for c in shocked.covenants if c["metric"] == "cash_low"), None)
+    gap = None if low is None or floor is None else low - floor
+    wrong = lambda t: cash_contradicts(t, gap) or promises_contradict(t, n_broken, len(shocked.covenants))
+    brief, removed = clean_sentences(out.get("brief", ""), allowed, wrong)
+    head, removed_head = clean_sentences(out.get("headline", ""), allowed, wrong)
+    if removed_head or not head:
+        names = [c["name"] for c in shocked.covenants if not c["ok"]]
+        tight = min(shocked.monthly, key=lambda m: m["cash"]) if shocked.monthly else None
+        where = f"; cash is lowest in {tight['month']} at EGP {tight['cash']:.1f}M" if tight else ""
+        head = (f"{n_broken} of {len(shocked.covenants)} loan promises break in this scenario: {', '.join(names)}{where}."
+                if names else f"All loan promises are kept in this scenario{where}.")
+    out["headline"], out["brief"] = head, brief or "See the numbers and the specialist findings below."
+    out["number_check"] = {"ok": True, "unknown_numbers": [], "sentences_removed": len(removed) + len(removed_head),
+                           "removed": removed + removed_head}
     out["mitigations"] = out.get("mitigations", [])[:3]
     return out

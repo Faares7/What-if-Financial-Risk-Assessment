@@ -10,3 +10,8 @@ EXAMPLES = [
     {"label": "Lose biggest customer", "question": "What if we lose our biggest customer?"},
     {"label": "Cut production staff", "question": "What if we lay off 10% of production staff?"},
 ]
+
+# The CFO rule added live in the demo script (step 3). warm_cache also saves every example with it, so the steps after
+# it stay instant. Saved results match on the exact text, so type it on stage exactly like this.
+DEMO_RULE = {"type": "max_price_increase_pct", "value": 10.0, "text": "We cannot raise prices by more than 10%",
+             "summary": "Price rises capped at 10% in every option"}

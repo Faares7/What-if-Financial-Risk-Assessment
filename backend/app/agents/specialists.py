@@ -5,7 +5,7 @@ Python checks every finding: numbers must come from the data it was given, sourc
 import json
 import re
 
-from app.agents.grounding import allowed_numbers, unknown_numbers
+from app.agents.grounding import allowed_numbers, cash_contradicts, promises_contradict, unknown_numbers
 from app.engine.models import Company, Shock
 from app.engine.simulate import Result
 from app.llm import chat
@@ -52,8 +52,11 @@ def _r(x, n=2):
     return None if x is None else round(x, n)
 
 
-def _ask(role: str, focus: str, data: dict, sources: list[str], contradicts=None) -> dict:
-    """contradicts(text) -> True drops a finding whose wording goes against a fact Python already knows."""
+def _ask(role: str, focus: str, data: dict, sources: list[str], contradicts=None, hint: str = "",
+         fallback: dict | None = None) -> dict:
+    """contradicts(text) -> True drops a finding whose wording goes against a fact Python already knows.
+    hint: the fact to repeat when a retry is needed. fallback: a plain finding written by Python, shown only if
+    every AI finding was removed, so a card is never empty."""
     system = (f"You are the {role} on the CFO's team at Delta Nile Manufacturing (a fictional company). "
               f"Software already calculated every number exactly: never recalculate. {focus} "
               "Write 2 or 3 findings in plain English that a non-finance person understands. Each finding has a short "
@@ -61,28 +64,41 @@ def _ask(role: str, focus: str, data: dict, sources: list[str], contradicts=None
               "Use only numbers that appear in the DATA.")
     user = "DATA:\n" + json.dumps(data, ensure_ascii=False) + "\n\nSOURCES:\n" + "\n".join(f"- {s}" for s in sources)
     allowed = allowed_numbers(data)
-    raw = []
+    raw, base_user = [], user
     for attempt in range(2):
         try:
             raw = chat(system, user, schema=SCHEMA).get("findings", [])
         except Exception:
             raw = []
-        bad = [f for f in raw[:3] if unknown_numbers(f"{f.get('title', '')} {f.get('detail', '')}", allowed)]
-        if len(raw[:3]) - len(bad) >= 2 or attempt == 1:
+        texts = [f"{f.get('title', '')} {f.get('detail', '')}" for f in raw[:3]]
+        n_num = sum(1 for t in texts if unknown_numbers(t, allowed))
+        n_wrong = sum(1 for t in texts if contradicts and not unknown_numbers(t, allowed) and contradicts(t))
+        if len(texts) - n_num - n_wrong >= 2 or attempt == 1:
             break
-        user += "\n\n(Some findings used numbers that are not in the DATA. Use only numbers from the DATA.)"
-    kept, dropped = [], 0
+        user = base_user + "\n\n(Your previous findings had mistakes."
+        if n_num:
+            user += " Some used numbers that are not in the DATA: use only numbers from the DATA."
+        if n_wrong:
+            user += f" Some contradicted the calculator. {hint}"
+        user += ")"
+    kept, dropped, removed = [], 0, []
     for f in raw[:3]:
         text = f"{f.get('title', '')} {f.get('detail', '')}"
-        if not f.get("title") or unknown_numbers(text, allowed) or (contradicts and contradicts(text)):
+        unknown = unknown_numbers(text, allowed)
+        why = ("empty title" if not f.get("title") else f"numbers not in its data: {', '.join(unknown)}" if unknown
+               else "contradicts the calculator" if contradicts and contradicts(text) else None)
+        if why:
             dropped += 1                          # a number not in its data, or a wrong direction: removed
+            removed.append({"text": text, "why": why})
             continue
         src = f.get("source", "").strip(" -")
         match = next((s for s in sources if s.lower() == src.lower()), None) or \
             next((s for s in sources if src and (src.lower() in s.lower() or s.lower() in src.lower())), None)
         kept.append({"title": f["title"].strip(), "detail": f.get("detail", "").strip(),
                      "source": match or "Calculator results", "source_checked": bool(match)})
-    return {"ran": True, "findings": kept, "dropped": dropped}
+    if not kept and fallback:
+        kept.append({**fallback, "source_checked": True, "auto": True})
+    return {"ran": True, "findings": kept, "dropped": dropped, "removed": removed}
 
 
 def _kpis(baseline: Result, shocked: Result, keys: list[str]) -> dict:
@@ -93,23 +109,43 @@ def _kpis(baseline: Result, shocked: Result, keys: list[str]) -> dict:
 
 def workforce_agent(company: Company, baseline: Result, shocked: Result) -> dict:
     w, d = company.workforce, shocked.drivers
-    pol = w.policies
+    cuts = bool(d and d.staff)
+    # Without layoffs, severance and notice rules are irrelevant: leaving them in invites made-up layoff examples.
+    pol = {k: v for k, v in w.policies.items() if cuts or k not in ("severance", "dismissal_notice")}
+    wages_before, wages_after = baseline.values.get("wages"), shocked.values.get("wages")
     data = {
         "departments": [{"name": x.name, "headcount": x.headcount, "salary_cost_egp_m": x.cost_egp_m,
                          "avg_years_of_service": x.avg_tenure_years, "spare_capacity_pct": x.spare_capacity_pct,
                          "overtime_pct": x.overtime_pct, "staff_turnover_pct": x.turnover_pct, "note": x.note}
                         for x in w.departments],
         "rules": {k: v.get("text") for k, v in pol.items()},
-        "scenario_staff_changes": d.staff if d else [],
-        "severance_total_egp_m": _r(shocked.values.get("one_off_costs")),
-        "knock_on_inflation_and_raise": d.chain if d else {},
+        "scenario_has_layoffs": cuts,
         "results_egp_m": _kpis(baseline, shocked, ["wages", "ebitda", "dscr"]),
     }
+    if wages_before is not None and wages_after is not None:
+        data["salary_cost_change_this_year_egp_m"] = _r(wages_after - wages_before)
+    if cuts:
+        data["scenario_staff_changes"] = d.staff
+        data["severance_total_egp_m"] = _r(shocked.values.get("one_off_costs"))
+    if d and d.chain:
+        data["knock_on_inflation_and_raise"] = d.chain
     sources = ["Workforce file: departments"] + [v["source"] for v in pol.values()] + \
               ["Company history (history.json)", "Calculator results"]
-    focus = ("Explain what this scenario means for the people: salary cost, severance, union rules, notice periods, "
-             "lost output if production is cut, and staff risks (turnover, minimum wage).")
-    return _ask("Workforce (HR) specialist", focus, data, sources)
+    if cuts:
+        focus = ("Explain what the staff cuts mean: salary saving, severance, notice period, lost output if production "
+                 "is cut, and the risk for the staff who stay (turnover, overtime).")
+    else:
+        focus = ("This scenario has NO layoffs: do not discuss layoffs, dismissals or severance. Explain what it means "
+                 "for salaries: the union raise triggered by inflation (planned vs new raise, from which month), the "
+                 "extra salary cost this year, and the risk of staff leaving (turnover) if pay loses value to inflation.")
+    change = data.get("salary_cost_change_this_year_egp_m")
+    severance = data.get("severance_total_egp_m")
+    fallback = None if change is None else {
+        "title": "Salary cost this year",
+        "detail": (f"Salaries cost EGP {abs(change):.2f}M {'more' if change >= 0 else 'less'} this year in this scenario"
+                   + (f", plus EGP {severance:.2f}M of one-off severance." if severance else ".")),
+        "source": "Calculator results"}
+    return _ask("Workforce (HR) specialist", focus, data, sources, fallback=fallback)
 
 
 # ---------------- Customers & suppliers ----------------
@@ -144,7 +180,11 @@ def commercial_agent(company: Company, shock: Shock, baseline: Result, shocked: 
                "Calculator results"]
     focus = ("Explain what this scenario means for customers, suppliers and product lines: concentration risk, "
              "who pays slowly, supplier dependence, which product lines are most exposed, and lessons from the past.")
-    return _ask("Customers & suppliers (commercial) specialist", focus, data, sources)
+    biggest = max(real, key=lambda c: c.share_pct)
+    fallback = {"title": "Customer concentration",
+                "detail": f"The top 3 customers buy {top3:g}% of sales; the biggest, {biggest.name}, buys {biggest.share_pct:g}%.",
+                "source": "Customer book (customers.json)"}
+    return _ask("Customers & suppliers (commercial) specialist", focus, data, sources, fallback=fallback)
 
 
 # ---------------- Treasury ----------------
@@ -189,23 +229,14 @@ def treasury_agent(company: Company, baseline: Result, shocked: Result, breakeve
              "every month, how much room is left before a promise breaks (break-even points), and loan payments coming up.")
     broken = [c["name"] for c in shocked.covenants if not c["ok"]]
     data["promises_broken_in_scenario"] = broken or "none"
+    hint = (f"Facts: the lowest cash is {data['lowest_cash_compared_to_minimum']}; "
+            f"promises broken in this scenario: {', '.join(broken) if broken else 'none'}.")
+    fallback = None if not low else {
+        "title": f"{low['month']} is the tightest month",
+        "detail": (f"Cash is lowest in {low['month']} at EGP {low['cash']:.1f}M, "
+                   f"{'above' if gap >= 0 else 'below'} the EGP {floor:g}M minimum by EGP {abs(gap):.1f}M. "
+                   f"Promises broken: {', '.join(broken) if broken else 'none'}."),
+        "source": "Calculator results"}
     return _ask("Treasury (cash and debt) specialist", focus, data, sources,
-                contradicts=lambda t: cash_contradicts(t, gap) or promises_contradict(t, bool(broken)))
-
-
-def promises_contradict(text: str, any_broken: bool) -> bool:
-    """True if a sentence claims every promise is kept while some are broken."""
-    if not any_broken:
-        return False
-    t = text.lower()
-    return bool(re.search(r"\b(kept|keep|keeps|met|meet|meets|meeting|maintain\w*|satisf\w*)\s+all\b[^.]{0,40}\b(promises|covenants|obligations)", t)
-                or re.search(r"\ball\b[^.]{0,40}\b(promises|covenants)\b[^.]{0,20}\b(are|were|remain\w*)\s+(kept|met|satisfied)", t))
-
-
-def cash_contradicts(text: str, gap: float | None) -> bool:
-    """True if a sentence says cash is below the minimum when it is above (or the reverse)."""
-    if gap is None:
-        return False
-    way = r"(below|under|short of|less than)" if gap >= 0 else r"(above|over|exceed\w*|more than)"
-    pattern = r"\bcash\W+(\w+\W+){0,14}?" + way + r"\W+(\w+\W+){0,3}?(minimum|required|floor)"
-    return any(re.search(pattern, s) for s in re.split(r"(?<=[.;!?])\s+", text.lower()))
+                contradicts=lambda t: cash_contradicts(t, gap) or
+                promises_contradict(t, len(broken), len(shocked.covenants)), hint=hint, fallback=fallback)

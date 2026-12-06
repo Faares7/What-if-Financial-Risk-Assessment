@@ -26,6 +26,8 @@ export function Brief({ report }) {
           : <span className="status bad">✕ Unverified numbers: {report.number_check?.unknown_numbers?.join(', ')}</span>}
         <span className="muted small">
           Citations checked · {c.quotes_replaced || 0} quote(s) corrected · {(c.dropped_contradicting_calculator || 0) + (c.dropped_invalid_clause || 0)} claim(s) removed
+          {report.number_check?.sentences_removed > 0 &&
+            <span title={report.number_check.removed.join('\n')}> · {report.number_check.sentences_removed} AI sentence(s) removed: made-up number or contradicted the calculator</span>}
         </span>
       </div>
       {report.confidence && (
@@ -82,7 +84,7 @@ export function Mitigations({ items, rules = [] }) {
             lv.price_change_pct && `Prices ${signed(lv.price_change_pct)}`,
             lv.extra_credit_line && `New credit line ${money(lv.extra_credit_line)}`,
             lv.input_cost_change_pct && `Materials ${signed(lv.input_cost_change_pct)}`,
-            lv.wage_change_pct && `Salaries ${signed(lv.wage_change_pct)}`,
+            lv.wage_change_pct && `All salaries ${signed(lv.wage_change_pct)}`,
             lv.capex_change_pct && `Investment spending ${signed(lv.capex_change_pct)}`,
             lv.overheads_change_pct && `Factory overheads ${signed(lv.overheads_change_pct)}`,
           ].filter(Boolean)

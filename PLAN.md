@@ -195,13 +195,25 @@ docs/contracts/*.pdf       generated "scanned" PDFs
 - **Warm the model** before going on stage (`keep_alive`), close other GPU apps, and set **offline mode** so venue Wi-Fi can't break the demo.
 - One command starts everything (`start.ps1`).
 
-**Demo script (≈5 min):**
-1. Baseline dashboard
-2. "What if USD/EGP jumps from 50 to 70?" → the assumptions panel shows the supplier FX-sharing clause softening the hit → DSCR breach + clause citation
-3. Add the constraint "max 10% price increase" → rerun; the mitigations change and are re-checked by the engine
-4. Free-form combined shock typed live
-5. (v2) "Lose biggest customer" → router skips the Workforce agent; Treasury agent shows December below the minimum cash
-6. (v2) "Cut production staff" → saving vs severance and lost output; break-even table ("dollar can only reach ~54.65; today it is ~53.9")
+**Event morning (online, ~15 min):** in `backend/`, `$env:PYTHONIOENCODING='utf-8'; .venv\Scripts\python.exe -m scripts.warm_cache --fresh`
+re-saves all 8 examples with today's exchange rate, both without rules and with the demo rule.
+**Before going on stage:** `.\start.ps1 -Offline` (ready in ~12–21 s; the model then stays loaded for 4 hours).
+Optional check: `.venv\Scripts\python.exe -m scripts.rehearse` runs the whole script below and prints PASS/FAIL per step
+(rehearsed 3× on 6 Dec 2026: all steps passed; saved steps ~4 s, live questions 38–65 s).
+
+**Demo script (≈5 min):** (⚡ = saved, instant; every example is saved both with and without the price rule)
+1. Baseline dashboard: the 4-step intro cards; point at "AI ready · local" and offline mode.
+2. ⚡ "Dollar jumps to 70" → verdict "2 of 3 loan promises broken"; the gauges swing from today to the scenario; the
+   assumptions panel shows the supplier FX-sharing clause 5.3 softening the hit (materials at 62.50 instead of 70).
+3. Add the CFO rule, typed exactly "We cannot raise prices by more than 10%" (a typo still works, but runs live
+   ~60 s) → click "Dollar jumps to 70" again (⚡) → options now
+   respect the cap and are re-tested by the calculator. ("Run fresh with the live AI" shows it live: ~60 s.)
+4. Free-form question typed live (~45–65 s): watch the pipeline diagram; the knock-on chain (dollar → inflation →
+   union raise) appears under "I understood".
+5. ⚡ "Lose biggest customer" → the router skips the Workforce agent; Treasury: December below the minimum cash.
+6. ⚡ "Cut production staff" → saving vs severance and lost output; the Customers agent is skipped; "How much room is
+   left?" shows how thin the margin is (coverage breaks if the dollar reaches ~50.7, from the budget rate of 50).
+7. Remove the CFO rule (✕) so the next run starts clean.
 
 ---
 

@@ -96,3 +96,61 @@ def test_treasury_all_kept_claim_is_caught():
     assert not p(claim, False)
     assert p("All cash promises are kept throughout the year.", True)
     assert not p("Two promises are broken: loan coverage and debt-to-profit.", True)
+
+
+def test_brief_checks_catch_wrong_claims():
+    from app.agents.grounding import allowed_numbers, clean_sentences, promises_contradict as p
+    # all broken, when only 2 of 3 are
+    assert p("All Promises Were Broken in Scenario: two key promises were broken.", 2, 3)
+    assert not p("All three promises are broken.", 3, 3)
+    # talk of a breach when nothing is broken; hypotheticals are fine
+    assert p("It falls short of covering loan payments, triggering cross-default risks.", 0, 3)
+    assert not p("Coverage could break if the dollar reaches 50.69.", 0, 3)
+    assert not p("No loan promise is broken.", 0, 3)
+    text = "Cash stays at 137.2 million. The company must raise at least EGP 23.58 million to recover."
+    kept, removed = clean_sentences(text, allowed_numbers("137.2"))
+    assert kept == "Cash stays at 137.2 million." and len(removed) == 1
+
+
+def test_option_salary_cut_keeps_the_union_raise():
+    """An option's salary lever must come on top of the knock-on union raise, not switch it off."""
+    from app.agents.mitigation import check_mitigations
+    c, t = load_company(), load_terms()
+    shock = Shock(usd_egp_rate=70, chain_effects=True)
+    opt = [{"title": "Cut pay", "description": "Cut all salaries 5%", "levers": {"wage_change_pct": -5}}]
+    got = check_mitigations(opt, shock, c, t, [], -0.5, 0.0)[0]["result"]["dscr"]
+    cheaper = c.model_copy(deep=True)
+    cheaper.income.wages *= 0.95
+    right = simulate(cheaper, t, shock).values["dscr"]                      # raise kept, then 5% cut
+    old_bug = simulate(c, t, shock.model_copy(update={"wage_change_pct": -5})).values["dscr"]  # raise lost
+    assert got == pytest.approx(right, rel=1e-6)
+    assert got < old_bug
+
+
+def test_option_levers_are_limited():
+    from app.agents.mitigation import check_mitigations
+    c, t = load_company(), load_terms()
+    opt = [{"title": "Cheaper resin", "description": "Negotiate material prices", "levers": {"input_cost_change_pct": -38.17}}]
+    m = check_mitigations(opt, Shock(chain_effects=True), c, t, [], -0.5, 0.0)[0]
+    assert any("limited from -38.17% to -10%" in n for n in m["notes"])
+
+
+def test_alarm_headline_caught_when_nothing_is_broken():
+    from app.agents.grounding import promises_contradict as p
+    assert p("Cash flow issues in December threaten loan compliance, necessitating immediate action.", 0, 3)
+    assert not p("Coverage would become critical if the dollar reached 50.69.", 0, 3)
+    assert not p("Cash flow issues in December threaten loan compliance.", 2, 3)
+
+
+def test_agent_card_never_empty(monkeypatch):
+    """If every AI finding is removed, the Treasury card shows a correct finding written by the software."""
+    import app.agents.specialists as sp
+    wrong = {"findings": [{"title": "December", "detail": "Cash of 68.9 million is below the minimum required of 50.",
+                           "source": "Calculator results"}] * 2}
+    monkeypatch.setattr(sp, "chat", lambda *a, **k: wrong)
+    c, t = load_company(), load_terms()
+    shock = Shock(usd_egp_rate=70, chain_effects=True)
+    base, shocked = simulate(c, t, Shock(chain_effects=True)), simulate(c, t, shock)
+    r = sp.treasury_agent(c, base, shocked, find_breakevens(c, t, shock, 0.0))
+    assert r["dropped"] == 2 and len(r["findings"]) == 1 and r["findings"][0]["auto"]
+    assert "above the EGP 50M minimum" in r["findings"][0]["detail"]
