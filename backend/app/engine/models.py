@@ -85,6 +85,11 @@ class PriceCap(BaseModel):
     source: Source
 
 
+class BoardApproval(BaseModel):
+    above_pct: float
+    source: Source
+
+
 class Covenant(BaseModel):
     id: str
     name: str
@@ -98,6 +103,7 @@ class ContractTerms(BaseModel):
     supplier_fx_sharing: Optional[FxSharing] = None
     egp_margin_step_up: Optional[StepUp] = None
     customer_price_cap: Optional[PriceCap] = None
+    board_price_approval: Optional[BoardApproval] = None
     covenants: list[Covenant] = []
 
 

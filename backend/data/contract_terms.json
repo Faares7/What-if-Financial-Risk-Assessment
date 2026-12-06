@@ -31,6 +31,15 @@
     }
   },
 
+  "board_price_approval": {
+    "above_pct": 5,
+    "source": {
+      "doc": "Board Treasury Policy",
+      "clause": "5.2",
+      "quote": "Any price increase above five percent (5%) requires prior approval of the Board."
+    }
+  },
+
   "covenants": [
     {
       "id": "dscr_min",

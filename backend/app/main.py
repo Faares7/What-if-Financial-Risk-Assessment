@@ -1,6 +1,9 @@
 """FastAPI entry point. Run from backend/:  .venv\\Scripts\\uvicorn app.main:app --reload"""
+import json
+
 import httpx
 from fastapi import FastAPI
+from fastapi.responses import StreamingResponse
 from pydantic import BaseModel
 
 from app import config
@@ -28,6 +31,33 @@ def simulate_endpoint(req: SimulateRequest) -> dict:
     base = simulate(company, terms)
     shocked = simulate(company, terms, req.shock, req.extra_credit_line)
     return {"comparison": compare(base, shocked), "baseline": base.to_dict(), "shocked": shocked.to_dict()}
+
+
+class ScenarioRequest(BaseModel):
+    question: str
+    constraints: list[dict] = []
+    overrides: dict = {}
+
+
+@app.post("/api/scenario/stream")
+def scenario_stream(req: ScenarioRequest):
+    """Full agent pipeline. Server-sent events: one 'step' event per finished step, then the 'report'."""
+    from app.agents.graph import run_stream
+
+    def events():
+        try:
+            for ev in run_stream(req.question, req.constraints, req.overrides):
+                yield f"data: {json.dumps(ev, ensure_ascii=False)}\n\n"
+        except Exception as e:
+            yield f"data: {json.dumps({'type': 'error', 'message': str(e)})}\n\n"
+
+    return StreamingResponse(events(), media_type="text/event-stream")
+
+
+@app.post("/api/scenario")
+def scenario(req: ScenarioRequest) -> dict:
+    from app.agents.graph import run
+    return run(req.question, req.constraints, req.overrides)
 
 
 @app.get("/api/health")
