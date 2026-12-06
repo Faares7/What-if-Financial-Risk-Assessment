@@ -1,10 +1,33 @@
 """FastAPI entry point. Run from backend/:  .venv\\Scripts\\uvicorn app.main:app --reload"""
 import httpx
 from fastapi import FastAPI
+from pydantic import BaseModel
 
 from app import config
+from app.engine.models import Shock, load_company, load_terms
+from app.engine.simulate import compare, simulate
 
 app = FastAPI(title="What-If Financial Simulator")
+
+
+class SimulateRequest(BaseModel):
+    shock: Shock = Shock()
+    extra_credit_line: float = 0.0
+
+
+@app.get("/api/baseline")
+def baseline() -> dict:
+    company, terms = load_company(), load_terms()
+    return {"company": company.name, "result": simulate(company, terms).to_dict()}
+
+
+@app.post("/api/simulate")
+def simulate_endpoint(req: SimulateRequest) -> dict:
+    """Pure calculator: no AI. The full agent pipeline gets its own endpoint in Phase 4."""
+    company, terms = load_company(), load_terms()
+    base = simulate(company, terms)
+    shocked = simulate(company, terms, req.shock, req.extra_credit_line)
+    return {"comparison": compare(base, shocked), "baseline": base.to_dict(), "shocked": shocked.to_dict()}
 
 
 @app.get("/api/health")

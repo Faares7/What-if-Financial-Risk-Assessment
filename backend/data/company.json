@@ -1,0 +1,41 @@
+{
+  "name": "Delta Nile Manufacturing (fictional)",
+  "units": "EGP millions per year, unless the field name says otherwise",
+
+  "market": {
+    "usd_egp": 50.0,
+    "egp_policy_rate_pct": 20.0,
+    "usd_base_rate_pct": 4.3
+  },
+
+  "income": {
+    "revenue": 1200,
+    "usd_materials_usd_m": 5.04,
+    "local_materials": 108,
+    "factory_overheads": 360,
+    "wages": 110,
+    "other_opex": 110,
+    "depreciation": 50,
+    "capex": 40,
+    "tax_rate_pct": 22.5
+  },
+
+  "balance": {
+    "cash": 150,
+    "dso_days": 60
+  },
+
+  "debt": {
+    "usd_term_loan": {
+      "principal_usd_m": 8.0,
+      "margin_pct": 3.5,
+      "annual_repayment_usd_m": 1.6
+    },
+    "egp_revolver": {
+      "limit": 350,
+      "drawn": 300,
+      "margin_pct": 2.0,
+      "annual_repayment": 0
+    }
+  }
+}
