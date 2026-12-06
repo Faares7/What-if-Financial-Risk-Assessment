@@ -40,7 +40,7 @@
       "threshold": 1.25,
       "source": {
         "doc": "USD Term Loan Agreement",
-        "clause": "7.2(a)",
+        "clause": "7.1(a)",
         "quote": "The Borrower shall ensure that the Debt Service Coverage Ratio is not less than 1.25:1 for each Relevant Period."
       }
     },
@@ -52,7 +52,7 @@
       "threshold": 3.0,
       "source": {
         "doc": "USD Term Loan Agreement",
-        "clause": "7.2(b)",
+        "clause": "7.1(b)",
         "quote": "The Borrower shall ensure that the ratio of Net Debt to EBITDA does not exceed 3.00:1 for each Relevant Period."
       }
     },
@@ -64,7 +64,7 @@
       "threshold": 50,
       "source": {
         "doc": "USD Term Loan Agreement",
-        "clause": "7.2(c)",
+        "clause": "7.1(c)",
         "quote": "The Borrower shall maintain Cash of not less than EGP 50,000,000 at all times."
       }
     }

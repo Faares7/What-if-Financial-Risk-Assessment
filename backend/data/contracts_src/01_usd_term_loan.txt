@@ -1,0 +1,40 @@
+!FICTIONAL DOCUMENT - FOR DEMONSTRATION PURPOSES ONLY
+# USD TERM LOAN AGREEMENT
+This Agreement is dated 15 March 2025 and made between Delta Nile Manufacturing S.A.E. (the "Borrower") and Northgate Commercial Bank (the "Lender"), both fictional entities.
+
+## 1. DEFINITIONS
+1.1 "EBITDA" means the consolidated operating profit of the Borrower before interest, tax, depreciation and amortisation for a Relevant Period.
+1.2 "Debt Service" means all interest paid or payable and all scheduled principal repayments of Financial Indebtedness falling due during a Relevant Period.
+1.3 "Debt Service Coverage Ratio" means the ratio of EBITDA to Debt Service for a Relevant Period.
+1.4 "Net Debt" means the aggregate Financial Indebtedness of the Borrower, with amounts denominated in foreign currency converted at the prevailing exchange rate, less Cash.
+1.5 "Relevant Period" means each period of twelve months ending on 31 December of each year.
+
+## 3. THE FACILITY
+3.1 The Lender makes available to the Borrower a term loan facility in an aggregate amount of USD 8,000,000 (eight million United States Dollars).
+3.2 The Borrower shall apply all amounts borrowed towards the purchase of production equipment and imported raw materials.
+
+## 4. INTEREST
+4.1 The rate of interest on the Loan for each Interest Period is the percentage rate per annum which is the aggregate of the applicable Term SOFR and a Margin of three point five percent (3.50%).
+4.2 Interest is payable in United States Dollars on the last day of each Interest Period of three months.
+
+## 5. REPAYMENT
+5.1 The Borrower shall repay the Loan in five equal annual instalments of USD 1,600,000 each, the first falling due on 31 December 2025.
+5.2 All payments shall be made in United States Dollars. The Borrower bears all exchange rate risk in sourcing United States Dollars for any payment.
+
+## 7. FINANCIAL COVENANTS
+7.1 The Borrower shall comply with the following financial covenants, each tested on the basis of the audited financial statements for each Relevant Period:
+(a) The Borrower shall ensure that the Debt Service Coverage Ratio is not less than 1.25:1 for each Relevant Period.
+(b) The Borrower shall ensure that the ratio of Net Debt to EBITDA does not exceed 3.00:1 for each Relevant Period.
+(c) The Borrower shall maintain Cash of not less than EGP 50,000,000 at all times.
+7.2 The Borrower shall deliver a compliance certificate signed by its Chief Financial Officer within ninety (90) days after the end of each Relevant Period.
+7.3 The Borrower shall notify the Lender in writing promptly upon becoming aware that any financial covenant in Clause 7.1 is reasonably likely to be breached.
+
+## 11. EVENTS OF DEFAULT
+11.1 Non-payment: the Borrower does not pay on the due date any amount payable under this Agreement.
+11.2 Financial covenants: any requirement of Clause 7.1 is not satisfied and the failure is not remedied within thirty (30) days of the earlier of the Lender giving notice and the Borrower becoming aware of the failure.
+11.3 Cross-default: any Financial Indebtedness of the Borrower under any other agreement is declared due and payable before its specified maturity as a result of an event of default.
+11.4 Acceleration: on and at any time after the occurrence of an Event of Default, the Lender may declare that all or part of the Loan, together with accrued interest, be immediately due and payable.
+
+## 12. WAIVERS
+12.1 The Lender may, at its sole discretion, waive a breach of Clause 7.1 if the Borrower submits a written waiver request together with a remediation plan no later than fifteen (15) Business Days after becoming aware of the breach.
+12.2 The Lender may charge a waiver fee of up to zero point five percent (0.50%) of the outstanding Loan as a condition of any waiver.

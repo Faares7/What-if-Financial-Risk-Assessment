@@ -1,0 +1,18 @@
+!FICTIONAL DOCUMENT - FOR DEMONSTRATION PURPOSES ONLY
+# BOARD TREASURY POLICY
+Approved by the Board of Directors of Delta Nile Manufacturing S.A.E. (a fictional entity) on 20 November 2024.
+
+## 2. OBJECTIVES
+2.1 This Policy sets out how the Company manages liquidity, foreign exchange and interest rate risk.
+
+## 3. FOREIGN EXCHANGE RISK
+3.1 The Company shall hedge at least thirty percent (30%) of its forecast United States Dollar payments due within the next six (6) months.
+3.2 Hedging may only use forward contracts with approved banks. Speculative positions are prohibited.
+
+## 4. LIQUIDITY
+4.1 The Company shall maintain cash and undrawn committed facilities of not less than three (3) months of operating costs.
+4.2 Any drawdown that would reduce undrawn committed facilities below EGP 25,000,000 requires prior approval of the Chief Executive Officer.
+
+## 5. ESCALATION
+5.1 Any projected breach of a financial covenant must be reported to the Board within five (5) business days of being identified.
+5.2 Any price increase above five percent (5%) requires prior approval of the Board.

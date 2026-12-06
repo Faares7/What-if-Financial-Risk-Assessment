@@ -1,0 +1,83 @@
+{
+  "supplier_fx_sharing": {
+    "threshold_pct": 10,
+    "supplier_share": 0.5,
+    "clause": "5.3",
+    "quote": "If the USD/EGP exchange rate moves by more than ten percent (10%) from the Reference Rate, the Supplier shall absorb fifty percent (50%) of the movement in excess of ten percent (10%).",
+    "doc": "Raw Material Supply Agreement",
+    "page": 1,
+    "check": {
+      "quote_found": true,
+      "quote_score": 1.0,
+      "values_match_reviewed": true,
+      "mismatches": {}
+    }
+  },
+  "egp_margin_step_up": {
+    "leverage_above": 2.5,
+    "add_rate_pct": 1.0,
+    "clause": "4.3",
+    "quote": "If the ratio of Net Debt to EBITDA exceeds 2.50:1, the Margin shall increase by one percent (1.00%) per annum.",
+    "doc": "EGP Revolving Credit Facility",
+    "page": 1,
+    "check": {
+      "quote_found": true,
+      "quote_score": 1.0,
+      "values_match_reviewed": true,
+      "mismatches": {}
+    }
+  },
+  "customer_price_cap": {
+    "max_increase_pct": 10,
+    "notice_days": 60,
+    "clause": "6.1",
+    "quote": "The Manufacturer may not increase prices by more than ten percent (10%) in any twelve-month period and shall give no less than sixty (60) days' prior written notice of any increase.",
+    "doc": "Distribution Agreement",
+    "page": 1,
+    "check": {
+      "quote_found": true,
+      "quote_score": 1.0,
+      "values_match_reviewed": true,
+      "mismatches": {}
+    }
+  },
+  "dscr_min": {
+    "threshold": 1.25,
+    "clause": "7.1(a)",
+    "quote": "(a) The Borrower shall ensure that the Debt Service Coverage Ratio is not less than 1.25:1 for each Relevant Period.",
+    "doc": "USD Term Loan Agreement",
+    "page": 1,
+    "check": {
+      "quote_found": true,
+      "quote_score": 1.0,
+      "values_match_reviewed": true,
+      "mismatches": {}
+    }
+  },
+  "leverage_max": {
+    "threshold": 3.0,
+    "clause": "7.1(b)",
+    "quote": "(b) The Borrower shall ensure that the ratio of Net Debt to EBITDA does not exceed 3.00:1 for each Relevant Period.",
+    "doc": "USD Term Loan Agreement",
+    "page": 2,
+    "check": {
+      "quote_found": true,
+      "quote_score": 1.0,
+      "values_match_reviewed": true,
+      "mismatches": {}
+    }
+  },
+  "min_cash": {
+    "threshold": 50,
+    "clause": "7.1(c)",
+    "quote": "The Borrower shall maintain Cash of not less than EGP 50,000,000 at all times.",
+    "doc": "USD Term Loan Agreement",
+    "page": 2,
+    "check": {
+      "quote_found": true,
+      "quote_score": 1.0,
+      "values_match_reviewed": true,
+      "mismatches": {}
+    }
+  }
+}

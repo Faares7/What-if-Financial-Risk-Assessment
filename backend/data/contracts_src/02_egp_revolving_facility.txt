@@ -1,0 +1,22 @@
+!FICTIONAL DOCUMENT - FOR DEMONSTRATION PURPOSES ONLY
+# EGP REVOLVING CREDIT FACILITY
+This Agreement is dated 1 July 2024 and made between Delta Nile Manufacturing S.A.E. (the "Borrower") and Lotus Development Bank (the "Bank"), both fictional entities.
+
+## 2. THE FACILITY
+2.1 The Bank makes available to the Borrower a revolving credit facility in Egyptian Pounds with a total commitment of EGP 350,000,000 (three hundred and fifty million Egyptian Pounds).
+2.2 Each loan drawn under the facility shall be repaid in full on the Final Maturity Date of 30 June 2029 and may be redrawn before that date, subject to Clause 6.
+
+## 4. INTEREST
+4.1 The rate of interest on each loan is the aggregate of the Central Bank of Egypt overnight lending rate and the Margin.
+4.2 The Margin is two percent (2.00%) per annum.
+4.3 If the ratio of Net Debt to EBITDA exceeds 2.50:1, the Margin shall increase by one percent (1.00%) per annum.
+4.4 Any increase under Clause 4.3 applies from the first day of the Interest Period following delivery of the relevant financial statements and remains in effect until the ratio has been at or below 2.50:1 for a full Relevant Period.
+
+## 6. AVAILABILITY
+6.1 The Borrower may not request a new loan if any Default is continuing or would result from the proposed loan.
+6.2 The Bank may refuse any request for a new loan if, in its reasonable opinion, a material adverse change in the financial condition of the Borrower has occurred.
+
+## 9. EVENTS OF DEFAULT
+9.1 Non-payment: the Borrower does not pay any amount payable under this Agreement on its due date.
+9.2 An Event of Default under any other financing agreement of the Borrower shall constitute an Event of Default under this Agreement.
+9.3 Cancellation: upon the occurrence of an Event of Default the Bank may, by notice to the Borrower, cancel all undrawn commitments with immediate effect and declare all outstanding loans immediately due and payable.

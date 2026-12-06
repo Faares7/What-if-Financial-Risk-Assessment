@@ -1,0 +1,25 @@
+!FICTIONAL DOCUMENT - FOR DEMONSTRATION PURPOSES ONLY
+# RAW MATERIAL SUPPLY AGREEMENT
+This Agreement is dated 10 January 2025 and made between Orion Polymers Trading FZE (the "Supplier") and Delta Nile Manufacturing S.A.E. (the "Buyer"), both fictional entities.
+
+## 3. SUPPLY
+3.1 The Supplier shall supply polymer resins and packaging films in accordance with purchase orders issued by the Buyer.
+3.2 The Buyer shall provide a rolling twelve-month volume forecast at the start of each quarter.
+
+## 5. PRICE AND CURRENCY
+5.1 All prices are quoted and invoiced in United States Dollars.
+5.2 The Reference Rate is the USD/EGP exchange rate of 50.00 published by the Central Bank of Egypt on the date of this Agreement.
+5.3 If the USD/EGP exchange rate moves by more than ten percent (10%) from the Reference Rate, the Supplier shall absorb fifty percent (50%) of the movement in excess of ten percent (10%).
+5.4 The sharing mechanism in Clause 5.3 shall be applied by an adjustment credit on each invoice and shall be reviewed by the parties every twelve (12) months.
+5.5 Base prices may be adjusted once per year to reflect changes in international resin benchmark prices.
+
+## 7. PAYMENT
+7.1 The Buyer shall pay each invoice within forty-five (45) days of the invoice date.
+7.2 Late payments bear interest at two percent (2%) per month and the Supplier may suspend deliveries if any invoice is more than thirty (30) days overdue.
+
+## 8. MINIMUM VOLUME COMMITMENT
+8.1 The Buyer shall purchase in each contract year not less than eighty percent (80%) of the volume stated in its annual forecast.
+8.2 If the Buyer purchases less than the minimum volume, it shall pay a shortfall fee equal to fifteen percent (15%) of the value of the shortfall.
+
+## 12. TERM
+12.1 This Agreement remains in force for three (3) years and renews automatically unless either party gives six (6) months' written notice.

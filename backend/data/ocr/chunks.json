@@ -1,0 +1,920 @@
+[
+  {
+    "doc": "USD Term Loan Agreement",
+    "file": "01_usd_term_loan.pdf",
+    "page": 1,
+    "section": "",
+    "clause": "Preamble",
+    "ocr_lines": [
+      "USDTERMLOANAGREEMENT",
+      "This Agreement is dated 15March 2025 and made between Delta Nile Manufacturing S.A.E. (the",
+      "\"Borrower\") and Northgate Commercial Bank (the\"Lender\"), both fictional entities."
+    ],
+    "ocr_text": "USDTERMLOANAGREEMENT This Agreement is dated 15March 2025 and made between Delta Nile Manufacturing S.A.E. (the \"Borrower\") and Northgate Commercial Bank (the\"Lender\"), both fictional entities.",
+    "text": "USD TERM LOAN AGREEMENT This Agreement is dated 15 March 2025 and made between Delta Nile Manufacturing S.A.E. (the \"Borrower\") and Northgate Commercial Bank (the \"Lender\"), both fictional entities.",
+    "id": "01_usd_term_loan.pdf#Preamble#0"
+  },
+  {
+    "doc": "USD Term Loan Agreement",
+    "file": "01_usd_term_loan.pdf",
+    "page": 1,
+    "section": "1. DEFINITIONS",
+    "clause": "1.1",
+    "ocr_lines": [
+      "1.1 \"EBITDAmeans the consolidated operating profit of the Borrower before interest, tax,",
+      "depreciation and amortisation for a Relevant Period."
+    ],
+    "ocr_text": "1.1 \"EBITDAmeans the consolidated operating profit of the Borrower before interest, tax, depreciation and amortisation for a Relevant Period.",
+    "text": "1.1 \"EBITDA means the consolidated operating profit of the Borrower before interest, tax, depreciation and amortisation for a Relevant Period.",
+    "id": "01_usd_term_loan.pdf#1.1#1"
+  },
+  {
+    "doc": "USD Term Loan Agreement",
+    "file": "01_usd_term_loan.pdf",
+    "page": 1,
+    "section": "1. DEFINITIONS",
+    "clause": "1.2",
+    "ocr_lines": [
+      "1.2 \"Debt Servicemeans all interest paid or payable and all scheduled principal repayments of",
+      "Financial Indebtedness falling due duringa Relevant Period."
+    ],
+    "ocr_text": "1.2 \"Debt Servicemeans all interest paid or payable and all scheduled principal repayments of Financial Indebtedness falling due duringa Relevant Period.",
+    "text": "1.2 \"Debt Servicemeans all interest paid or payable and all scheduled principal repayments of Financial Indebtedness falling due during a Relevant Period.",
+    "id": "01_usd_term_loan.pdf#1.2#2"
+  },
+  {
+    "doc": "USD Term Loan Agreement",
+    "file": "01_usd_term_loan.pdf",
+    "page": 1,
+    "section": "1. DEFINITIONS",
+    "clause": "1.3",
+    "ocr_lines": [
+      "1.3 \"Debt Service Coverage Ratio”means the ratio of EBITDA to Debt Service for a Relevant Period."
+    ],
+    "ocr_text": "1.3 \"Debt Service Coverage Ratio”means the ratio of EBITDA to Debt Service for a Relevant Period.",
+    "text": "1.3 \"Debt Service Coverage Ratio”means the ratio of EBITDA to Debt Service for a Relevant Period.",
+    "id": "01_usd_term_loan.pdf#1.3#3"
+  },
+  {
+    "doc": "USD Term Loan Agreement",
+    "file": "01_usd_term_loan.pdf",
+    "page": 1,
+    "section": "1. DEFINITIONS",
+    "clause": "1.4",
+    "ocr_lines": [
+      "1.4 \"Net Debt”means the aggregate Financial Indebtedness of the Borrower, with amounts",
+      "denominated in foreign currency converted at the prevailing exchange rate, less Cash."
+    ],
+    "ocr_text": "1.4 \"Net Debt”means the aggregate Financial Indebtedness of the Borrower, with amounts denominated in foreign currency converted at the prevailing exchange rate, less Cash.",
+    "text": "1.4 \"Net Debt”means the aggregate Financial Indebtedness of the Borrower, with amounts denominated in foreign currency converted at the prevailing exchange rate, less Cash.",
+    "id": "01_usd_term_loan.pdf#1.4#4"
+  },
+  {
+    "doc": "USD Term Loan Agreement",
+    "file": "01_usd_term_loan.pdf",
+    "page": 1,
+    "section": "1. DEFINITIONS",
+    "clause": "1.5",
+    "ocr_lines": [
+      "1.5 \"Relevant Period\"means each periodof twelve months ending on 31 December ofeachyear."
+    ],
+    "ocr_text": "1.5 \"Relevant Period\"means each periodof twelve months ending on 31 December ofeachyear.",
+    "text": "1.5 \"Relevant Period\" means each period of twelve months ending on 31 December of each year.",
+    "id": "01_usd_term_loan.pdf#1.5#5"
+  },
+  {
+    "doc": "USD Term Loan Agreement",
+    "file": "01_usd_term_loan.pdf",
+    "page": 1,
+    "section": "3. THE FACILITY",
+    "clause": "3.1",
+    "ocr_lines": [
+      "3.1 The Lender makes available to the Borrower a term loan facility in an aggregate amount of USD",
+      "8,000,000(eight million United States Dollars)."
+    ],
+    "ocr_text": "3.1 The Lender makes available to the Borrower a term loan facility in an aggregate amount of USD 8,000,000(eight million United States Dollars).",
+    "text": "3.1 The Lender makes available to the Borrower a term loan facility in an aggregate amount of USD 8,000,000 (eight million United States Dollars).",
+    "id": "01_usd_term_loan.pdf#3.1#6"
+  },
+  {
+    "doc": "USD Term Loan Agreement",
+    "file": "01_usd_term_loan.pdf",
+    "page": 1,
+    "section": "3. THE FACILITY",
+    "clause": "3.2",
+    "ocr_lines": [
+      "3.2 The Borrower shall apply all amounts borrowed towards the purchase of production equipment and",
+      "imported raw materials."
+    ],
+    "ocr_text": "3.2 The Borrower shall apply all amounts borrowed towards the purchase of production equipment and imported raw materials.",
+    "text": "3.2 The Borrower shall apply all amounts borrowed towards the purchase of production equipment and imported raw materials.",
+    "id": "01_usd_term_loan.pdf#3.2#7"
+  },
+  {
+    "doc": "USD Term Loan Agreement",
+    "file": "01_usd_term_loan.pdf",
+    "page": 1,
+    "section": "4. INTEREST",
+    "clause": "4.1",
+    "ocr_lines": [
+      "4.1 The rate of interest on the Loan for each Interest Period is the percentage rate per annum which is",
+      "the aggregateof the applicable Term SOFR and a Marginof threepointfivepercent (3.50%)."
+    ],
+    "ocr_text": "4.1 The rate of interest on the Loan for each Interest Period is the percentage rate per annum which is the aggregateof the applicable Term SOFR and a Marginof threepointfivepercent (3.50%).",
+    "text": "4.1 The rate of interest on the Loan for each Interest Period is the percentage rate per annum which is the aggregate of the applicable Term SOFR and a Margin of three point five percent (3.50%).",
+    "id": "01_usd_term_loan.pdf#4.1#8"
+  },
+  {
+    "doc": "USD Term Loan Agreement",
+    "file": "01_usd_term_loan.pdf",
+    "page": 1,
+    "section": "4. INTEREST",
+    "clause": "4.2",
+    "ocr_lines": [
+      "4.2 Interest ispayablein United States Dollarson thelast dayofeach Interest Period of threemonths."
+    ],
+    "ocr_text": "4.2 Interest ispayablein United States Dollarson thelast dayofeach Interest Period of threemonths.",
+    "text": "4.2 Interest is payable in United States Dollars on the last day of each Interest Period of three months.",
+    "id": "01_usd_term_loan.pdf#4.2#9"
+  },
+  {
+    "doc": "USD Term Loan Agreement",
+    "file": "01_usd_term_loan.pdf",
+    "page": 1,
+    "section": "5. REPAYMENT",
+    "clause": "5.1",
+    "ocr_lines": [
+      "5.1 The Borrower shall repay the Loan in five equal annual instalments of Us D 1,600,000 each, the",
+      "firstfallingdueon31December2025."
+    ],
+    "ocr_text": "5.1 The Borrower shall repay the Loan in five equal annual instalments of Us D 1,600,000 each, the firstfallingdueon31December2025.",
+    "text": "5.1 The Borrower shall repay the Loan in five equal annual instalments of Us D 1,600,000 each, the first falling due on 31 December 2025.",
+    "id": "01_usd_term_loan.pdf#5.1#10"
+  },
+  {
+    "doc": "USD Term Loan Agreement",
+    "file": "01_usd_term_loan.pdf",
+    "page": 1,
+    "section": "5. REPAYMENT",
+    "clause": "5.2",
+    "ocr_lines": [
+      "5.2 All payments shall be made in United States Dollars.The Borrower bears all exchange rate risk in",
+      "sourcing United States Dollarsfor anypayment."
+    ],
+    "ocr_text": "5.2 All payments shall be made in United States Dollars.The Borrower bears all exchange rate risk in sourcing United States Dollarsfor anypayment.",
+    "text": "5.2 All payments shall be made in United States Dollars. The Borrower bears all exchange rate risk in sourcing United States Dollars for any payment.",
+    "id": "01_usd_term_loan.pdf#5.2#11"
+  },
+  {
+    "doc": "USD Term Loan Agreement",
+    "file": "01_usd_term_loan.pdf",
+    "page": 1,
+    "section": "7. FINANCIAL COVENANTS",
+    "clause": "7.1",
+    "ocr_lines": [
+      "7.1 The Borrower shall complywith the following financial covenants, each tested on the basis of the",
+      "auditedfinancial statementsforeach Relevant Period:"
+    ],
+    "ocr_text": "7.1 The Borrower shall complywith the following financial covenants, each tested on the basis of the auditedfinancial statementsforeach Relevant Period:",
+    "text": "7.1 The Borrower shall comply with the following financial covenants, each tested on the basis of the audited financial statements for each Relevant Period:",
+    "id": "01_usd_term_loan.pdf#7.1#12"
+  },
+  {
+    "doc": "USD Term Loan Agreement",
+    "file": "01_usd_term_loan.pdf",
+    "page": 1,
+    "section": "7. FINANCIAL COVENANTS",
+    "clause": "7.1(a)",
+    "ocr_lines": [
+      "(a) The Borrowershall ensure that the Debt Service Coverage Ratioisnot less than 1.25:1 foreach",
+      "Relevant Period."
+    ],
+    "ocr_text": "(a) The Borrowershall ensure that the Debt Service Coverage Ratioisnot less than 1.25:1 foreach Relevant Period.",
+    "text": "(a) The Borrower shall ensure that the Debt Service Coverage Ratio is not less than 1.25:1 for each Relevant Period.",
+    "id": "01_usd_term_loan.pdf#7.1(a)#13"
+  },
+  {
+    "doc": "USD Term Loan Agreement",
+    "file": "01_usd_term_loan.pdf",
+    "page": 2,
+    "section": "7. FINANCIAL COVENANTS",
+    "clause": "7.1(b)",
+    "ocr_lines": [
+      "(b) The Borrowershall ensure that theratioof Net Debtto EBITDA doesnotexceed3.00:1 for",
+      "each Relevant Period."
+    ],
+    "ocr_text": "(b) The Borrowershall ensure that theratioof Net Debtto EBITDA doesnotexceed3.00:1 for each Relevant Period.",
+    "text": "(b) The Borrower shall ensure that the ratio of Net Debt to EBITDA does not exceed 3.00:1 for each Relevant Period.",
+    "id": "01_usd_term_loan.pdf#7.1(b)#14"
+  },
+  {
+    "doc": "USD Term Loan Agreement",
+    "file": "01_usd_term_loan.pdf",
+    "page": 2,
+    "section": "7. FINANCIAL COVENANTS",
+    "clause": "7.1(c)",
+    "ocr_lines": [
+      "(c) The Borrower shall maintain Cash of not less than EGP50,000,000 at all times."
+    ],
+    "ocr_text": "(c) The Borrower shall maintain Cash of not less than EGP50,000,000 at all times.",
+    "text": "(c) The Borrower shall maintain Cash of not less than EGP 50,000,000 at all times.",
+    "id": "01_usd_term_loan.pdf#7.1(c)#15"
+  },
+  {
+    "doc": "USD Term Loan Agreement",
+    "file": "01_usd_term_loan.pdf",
+    "page": 2,
+    "section": "7. FINANCIAL COVENANTS",
+    "clause": "7.2",
+    "ocr_lines": [
+      "7.2 The Borrower shall deliver a compliance certificate signed by its Chief Financial Officer within",
+      "ninety (90) days after the endofeach Relevant Period."
+    ],
+    "ocr_text": "7.2 The Borrower shall deliver a compliance certificate signed by its Chief Financial Officer within ninety (90) days after the endofeach Relevant Period.",
+    "text": "7.2 The Borrower shall deliver a compliance certificate signed by its Chief Financial Officer within ninety (90) days after the end of each Relevant Period.",
+    "id": "01_usd_term_loan.pdf#7.2#16"
+  },
+  {
+    "doc": "USD Term Loan Agreement",
+    "file": "01_usd_term_loan.pdf",
+    "page": 2,
+    "section": "7. FINANCIAL COVENANTS",
+    "clause": "7.3",
+    "ocr_lines": [
+      "7.3 The Borrower shall notify the Lender in writing promptly upon becoming aware that any financial",
+      "covenant in Clause7.1 isreasonablylikely tobebreached."
+    ],
+    "ocr_text": "7.3 The Borrower shall notify the Lender in writing promptly upon becoming aware that any financial covenant in Clause7.1 isreasonablylikely tobebreached.",
+    "text": "7.3 The Borrower shall notify the Lender in writing promptly upon becoming aware that any financial covenant in Clause 7.1 is reasonably likely to be breached.",
+    "id": "01_usd_term_loan.pdf#7.3#17"
+  },
+  {
+    "doc": "USD Term Loan Agreement",
+    "file": "01_usd_term_loan.pdf",
+    "page": 2,
+    "section": "11. EVENTS OF DEFAULT",
+    "clause": "11.1",
+    "ocr_lines": [
+      "11.1 Non-payment: the Borrower does not pay on the due date any amount payable under this",
+      "Agreement."
+    ],
+    "ocr_text": "11.1 Non-payment: the Borrower does not pay on the due date any amount payable under this Agreement.",
+    "text": "11.1 Non-payment: the Borrower does not pay on the due date any amount payable under this Agreement.",
+    "id": "01_usd_term_loan.pdf#11.1#18"
+  },
+  {
+    "doc": "USD Term Loan Agreement",
+    "file": "01_usd_term_loan.pdf",
+    "page": 2,
+    "section": "11. EVENTS OF DEFAULT",
+    "clause": "11.2",
+    "ocr_lines": [
+      "11.2 Financial covenants: any requirement of Clause 7.1 is not satisfied and the failure is not remedied",
+      "within thirty (30) days of the earlier of the Lender giving notice and the Borrower becoming aware of",
+      "the failure."
+    ],
+    "ocr_text": "11.2 Financial covenants: any requirement of Clause 7.1 is not satisfied and the failure is not remedied within thirty (30) days of the earlier of the Lender giving notice and the Borrower becoming aware of the failure.",
+    "text": "11.2 Financial covenants: any requirement of Clause 7.1 is not satisfied and the failure is not remedied within thirty (30) days of the earlier of the Lender giving notice and the Borrower becoming aware of the failure.",
+    "id": "01_usd_term_loan.pdf#11.2#19"
+  },
+  {
+    "doc": "USD Term Loan Agreement",
+    "file": "01_usd_term_loan.pdf",
+    "page": 2,
+    "section": "11. EVENTS OF DEFAULT",
+    "clause": "11.3",
+    "ocr_lines": [
+      "11.3 Cross-default: any Financial Indebtedness of the Borrowerunder any other agreement is declared",
+      "due and payablebefore its specifiedmaturity as aresult of an event of default."
+    ],
+    "ocr_text": "11.3 Cross-default: any Financial Indebtedness of the Borrowerunder any other agreement is declared due and payablebefore its specifiedmaturity as aresult of an event of default.",
+    "text": "11.3 Cross-default: any Financial Indebtedness of the Borrower under any other agreement is declared due and payable before its specified maturity as a result of an event of default.",
+    "id": "01_usd_term_loan.pdf#11.3#20"
+  },
+  {
+    "doc": "USD Term Loan Agreement",
+    "file": "01_usd_term_loan.pdf",
+    "page": 2,
+    "section": "11. EVENTS OF DEFAULT",
+    "clause": "11.4",
+    "ocr_lines": [
+      "11.4 Acceleration: on and at any time after the occurrence of an Event of Default, the Lender may",
+      "declare that all orpart of the Loan, togetherwith accrued interest, be immediately due andpayable"
+    ],
+    "ocr_text": "11.4 Acceleration: on and at any time after the occurrence of an Event of Default, the Lender may declare that all orpart of the Loan, togetherwith accrued interest, be immediately due andpayable",
+    "text": "11.4 Acceleration: on and at any time after the occurrence of an Event of Default, the Lender may declare that all or part of the Loan, together with accrued interest, be immediately due and payable",
+    "id": "01_usd_term_loan.pdf#11.4#21"
+  },
+  {
+    "doc": "USD Term Loan Agreement",
+    "file": "01_usd_term_loan.pdf",
+    "page": 2,
+    "section": "12. WAIVERS",
+    "clause": "12.1",
+    "ocr_lines": [
+      "12.1 The Lendermay, at its sole discretion, waive a breachof Clause7.1 if the Borrower submits a",
+      "written waiver request togetherwith a remediation planno later than fifteen (15) Business Days after",
+      "becoming aware of the breach."
+    ],
+    "ocr_text": "12.1 The Lendermay, at its sole discretion, waive a breachof Clause7.1 if the Borrower submits a written waiver request togetherwith a remediation planno later than fifteen (15) Business Days after becoming aware of the breach.",
+    "text": "12.1 The Lender may, at its sole discretion, waive a breach of Clause 7.1 if the Borrower submits a written waiver request togetherwith a remediation planno later than fifteen (15) Business Days after becoming aware of the breach.",
+    "id": "01_usd_term_loan.pdf#12.1#22"
+  },
+  {
+    "doc": "USD Term Loan Agreement",
+    "file": "01_usd_term_loan.pdf",
+    "page": 2,
+    "section": "12. WAIVERS",
+    "clause": "12.2",
+    "ocr_lines": [
+      "12.2 The Lender may charge a waiver fee of up tozeropoint five percent (0.50%) of the outstanding",
+      "Loan as a condition of anywaiver."
+    ],
+    "ocr_text": "12.2 The Lender may charge a waiver fee of up tozeropoint five percent (0.50%) of the outstanding Loan as a condition of anywaiver.",
+    "text": "12.2 The Lender may charge a waiver fee of up to zero point five percent (0.50%) of the outstanding Loan as a condition of any waiver.",
+    "id": "01_usd_term_loan.pdf#12.2#23"
+  },
+  {
+    "doc": "EGP Revolving Credit Facility",
+    "file": "02_egp_revolving_facility.pdf",
+    "page": 1,
+    "section": "",
+    "clause": "Preamble",
+    "ocr_lines": [
+      "EGPREVOLVINGCREDITFACILITY",
+      "This Agreement is dated 1 July 2024 and made between Delta Nile Manufacturing S.A.E.(the",
+      "\"Borrower\") and Lotus Development Bank（the\"Bank\"), both fictional entities."
+    ],
+    "ocr_text": "EGPREVOLVINGCREDITFACILITY This Agreement is dated 1 July 2024 and made between Delta Nile Manufacturing S.A.E.(the \"Borrower\") and Lotus Development Bank（the\"Bank\"), both fictional entities.",
+    "text": "EGPREVOLVINGCREDITFACILITY This Agreement is dated 1 July 2024 and made between Delta Nile Manufacturing S.A.E. (the \"Borrower\") and Lotus Development Bank（the\"Bank\"), both fictional entities.",
+    "id": "02_egp_revolving_facility.pdf#Preamble#24"
+  },
+  {
+    "doc": "EGP Revolving Credit Facility",
+    "file": "02_egp_revolving_facility.pdf",
+    "page": 1,
+    "section": "2. THE FACILITY",
+    "clause": "2.1",
+    "ocr_lines": [
+      "2.1 The Bankmakes available to the Borrower arevolving credit facility in Egyptian Pounds with a",
+      "total commitmentof EGP350,000,000(threehundredandfiftymillion Egyptian Pounds)."
+    ],
+    "ocr_text": "2.1 The Bankmakes available to the Borrower arevolving credit facility in Egyptian Pounds with a total commitmentof EGP350,000,000(threehundredandfiftymillion Egyptian Pounds).",
+    "text": "2.1 The Bank makes available to the Borrower a revolving credit facility in Egyptian Pounds with a total commitment of EGP 350,000,000 (three hundred and fifty million Egyptian Pounds).",
+    "id": "02_egp_revolving_facility.pdf#2.1#25"
+  },
+  {
+    "doc": "EGP Revolving Credit Facility",
+    "file": "02_egp_revolving_facility.pdf",
+    "page": 1,
+    "section": "2. THE FACILITY",
+    "clause": "2.2",
+    "ocr_lines": [
+      "2.2 Eachloan drawnunder thefacilityshall berepaid infull onthe Final Maturity Dateof30June",
+      "2029 and mayberedrawn before that date, subject to Clause 6."
+    ],
+    "ocr_text": "2.2 Eachloan drawnunder thefacilityshall berepaid infull onthe Final Maturity Dateof30June 2029 and mayberedrawn before that date, subject to Clause 6.",
+    "text": "2.2 Each loan drawn under the facility shall be repaid in full on the Final Maturity Date of 30 June 2029 and may be redrawn before that date, subject to Clause 6.",
+    "id": "02_egp_revolving_facility.pdf#2.2#26"
+  },
+  {
+    "doc": "EGP Revolving Credit Facility",
+    "file": "02_egp_revolving_facility.pdf",
+    "page": 1,
+    "section": "4. INTEREST",
+    "clause": "4.1",
+    "ocr_lines": [
+      "4.1 The rate of interest on each loan is the aggregate of the Central Bank of Egypt overnight lending",
+      "rate and the Margin."
+    ],
+    "ocr_text": "4.1 The rate of interest on each loan is the aggregate of the Central Bank of Egypt overnight lending rate and the Margin.",
+    "text": "4.1 The rate of interest on each loan is the aggregate of the Central Bank of Egypt overnight lending rate and the Margin.",
+    "id": "02_egp_revolving_facility.pdf#4.1#27"
+  },
+  {
+    "doc": "EGP Revolving Credit Facility",
+    "file": "02_egp_revolving_facility.pdf",
+    "page": 1,
+    "section": "4. INTEREST",
+    "clause": "4.2",
+    "ocr_lines": [
+      "4.2 The Margin is two percent (2.00%) per annum."
+    ],
+    "ocr_text": "4.2 The Margin is two percent (2.00%) per annum.",
+    "text": "4.2 The Margin is two percent (2.00%) per annum.",
+    "id": "02_egp_revolving_facility.pdf#4.2#28"
+  },
+  {
+    "doc": "EGP Revolving Credit Facility",
+    "file": "02_egp_revolving_facility.pdf",
+    "page": 1,
+    "section": "4. INTEREST",
+    "clause": "4.3",
+    "ocr_lines": [
+      "4.3 If the ratio of Net Debt to EBITDA exceeds 2.50:1, the Margin shall increase by one percent",
+      "(1.00%) perannum."
+    ],
+    "ocr_text": "4.3 If the ratio of Net Debt to EBITDA exceeds 2.50:1, the Margin shall increase by one percent (1.00%) perannum.",
+    "text": "4.3 If the ratio of Net Debt to EBITDA exceeds 2.50:1, the Margin shall increase by one percent (1.00%) per annum.",
+    "id": "02_egp_revolving_facility.pdf#4.3#29"
+  },
+  {
+    "doc": "EGP Revolving Credit Facility",
+    "file": "02_egp_revolving_facility.pdf",
+    "page": 1,
+    "section": "4. INTEREST",
+    "clause": "4.4",
+    "ocr_lines": [
+      "4.4 Anyincreaseunder Clause4.3 appliesfrom thefirstdayofthe Interest Periodfollowingdeliveryof",
+      "therelevant financial statements andremainsin effect until theratio hasbeen at orbelow2.50:1 fora",
+      "full Relevant Period."
+    ],
+    "ocr_text": "4.4 Anyincreaseunder Clause4.3 appliesfrom thefirstdayofthe Interest Periodfollowingdeliveryof therelevant financial statements andremainsin effect until theratio hasbeen at orbelow2.50:1 fora full Relevant Period.",
+    "text": "4.4 Any increase under Clause 4.3 applies from the first day of the Interest Period following delivery of the relevant financial statements and remains in effect until the ratio has been at or below 2.50:1 for a full Relevant Period.",
+    "id": "02_egp_revolving_facility.pdf#4.4#30"
+  },
+  {
+    "doc": "EGP Revolving Credit Facility",
+    "file": "02_egp_revolving_facility.pdf",
+    "page": 1,
+    "section": "6. AVAILABILITY",
+    "clause": "6.1",
+    "ocr_lines": [
+      "6.1 The Borrowermay not request a new loan if any Default is continuing or would result from the",
+      "proposed loan."
+    ],
+    "ocr_text": "6.1 The Borrowermay not request a new loan if any Default is continuing or would result from the proposed loan.",
+    "text": "6.1 The Borrower may not request a new loan if any Default is continuing or would result from the proposed loan.",
+    "id": "02_egp_revolving_facility.pdf#6.1#31"
+  },
+  {
+    "doc": "EGP Revolving Credit Facility",
+    "file": "02_egp_revolving_facility.pdf",
+    "page": 1,
+    "section": "6. AVAILABILITY",
+    "clause": "6.2",
+    "ocr_lines": [
+      "6.2 The Bank may refuse any request for a new loan if, in itsreasonable opinion, a material adverse",
+      "changein thefinancial condition of the Borrower has occurred."
+    ],
+    "ocr_text": "6.2 The Bank may refuse any request for a new loan if, in itsreasonable opinion, a material adverse changein thefinancial condition of the Borrower has occurred.",
+    "text": "6.2 The Bank may refuse any request for a new loan if, in its reasonable opinion, a material adverse change in the financial condition of the Borrower has occurred.",
+    "id": "02_egp_revolving_facility.pdf#6.2#32"
+  },
+  {
+    "doc": "EGP Revolving Credit Facility",
+    "file": "02_egp_revolving_facility.pdf",
+    "page": 1,
+    "section": "9. EVENTS OF DEFAULT",
+    "clause": "9.1",
+    "ocr_lines": [
+      "9.1 Non-payment: the Borrower does not pay any amount payable under this Agreement on its due",
+      "date."
+    ],
+    "ocr_text": "9.1 Non-payment: the Borrower does not pay any amount payable under this Agreement on its due date.",
+    "text": "9.1 Non-payment: the Borrower does not pay any amount payable under this Agreement on its due date.",
+    "id": "02_egp_revolving_facility.pdf#9.1#33"
+  },
+  {
+    "doc": "EGP Revolving Credit Facility",
+    "file": "02_egp_revolving_facility.pdf",
+    "page": 1,
+    "section": "9. EVENTS OF DEFAULT",
+    "clause": "9.2",
+    "ocr_lines": [
+      "9.2 An Event of Default under any other financing agreement of the Borrower shall constitute an Event",
+      "of Defaultunderthis Agreement."
+    ],
+    "ocr_text": "9.2 An Event of Default under any other financing agreement of the Borrower shall constitute an Event of Defaultunderthis Agreement.",
+    "text": "9.2 An Event of Default under any other financing agreement of the Borrower shall constitute an Event of Default under this Agreement.",
+    "id": "02_egp_revolving_facility.pdf#9.2#34"
+  },
+  {
+    "doc": "EGP Revolving Credit Facility",
+    "file": "02_egp_revolving_facility.pdf",
+    "page": 1,
+    "section": "9. EVENTSOFDEFAULT",
+    "clause": "9.3",
+    "ocr_lines": [
+      "9.3 Cancellation: upon the occurrence of an Event of Default the Bankmay, bynotice to the Borrower,",
+      "cancel all undrawn commitmentswith immediate effect and declare all outstanding loansimmediately",
+      "due and payable."
+    ],
+    "ocr_text": "9.3 Cancellation: upon the occurrence of an Event of Default the Bankmay, bynotice to the Borrower, cancel all undrawn commitmentswith immediate effect and declare all outstanding loansimmediately due and payable.",
+    "text": "9.3 Cancellation: upon the occurrence of an Event of Default the Bankmay, bynotice to the Borrower, cancel all undrawn commitments with immediate effect and declare all outstanding loans immediately dueandpayable.",
+    "id": "02_egp_revolving_facility.pdf#9.3#35"
+  },
+  {
+    "doc": "Raw Material Supply Agreement",
+    "file": "03_raw_material_supply.pdf",
+    "page": 1,
+    "section": "",
+    "clause": "Preamble",
+    "ocr_lines": [
+      "RAWMATERIALSUPPLYAGREEMENT",
+      "This Agreement is dated 10 January 2025 and made between Orion Polymers Trading FZE (the",
+      "\"Supplier\") and Delta Nile Manufacturing S.A.E. (the “Buyer”), both fictional entities."
+    ],
+    "ocr_text": "RAWMATERIALSUPPLYAGREEMENT This Agreement is dated 10 January 2025 and made between Orion Polymers Trading FZE (the \"Supplier\") and Delta Nile Manufacturing S.A.E. (the “Buyer”), both fictional entities.",
+    "text": "RAW MATERIAL SUPPLY AGREEMENT This Agreement is dated 10 January 2025 and made between Orion Polymers Trading FZE (the \"Supplier\") and Delta Nile Manufacturing S.A.E. (the “Buyer”), both fictional entities.",
+    "id": "03_raw_material_supply.pdf#Preamble#36"
+  },
+  {
+    "doc": "Raw Material Supply Agreement",
+    "file": "03_raw_material_supply.pdf",
+    "page": 1,
+    "section": "3. SUPPLY",
+    "clause": "3.1",
+    "ocr_lines": [
+      "3.1 The Supplier shall supply polymer resins and packaging films in accordance with purchase orders",
+      "issued by the Buyer."
+    ],
+    "ocr_text": "3.1 The Supplier shall supply polymer resins and packaging films in accordance with purchase orders issued by the Buyer.",
+    "text": "3.1 The Supplier shall supply polymer resins and packaging films in accordance with purchase orders issued by the Buyer.",
+    "id": "03_raw_material_supply.pdf#3.1#37"
+  },
+  {
+    "doc": "Raw Material Supply Agreement",
+    "file": "03_raw_material_supply.pdf",
+    "page": 1,
+    "section": "3. SUPPLY",
+    "clause": "3.2",
+    "ocr_lines": [
+      "3.2 The Buyer shall provide a rollingtwelve-monthvolumeforecast at the startof eachquarter."
+    ],
+    "ocr_text": "3.2 The Buyer shall provide a rollingtwelve-monthvolumeforecast at the startof eachquarter.",
+    "text": "3.2 The Buyer shall provide a rolling twelve-month volume forecast at the start of each quarter.",
+    "id": "03_raw_material_supply.pdf#3.2#38"
+  },
+  {
+    "doc": "Raw Material Supply Agreement",
+    "file": "03_raw_material_supply.pdf",
+    "page": 1,
+    "section": "5. PRICE AND CURRENCY",
+    "clause": "5.1",
+    "ocr_lines": [
+      "5.1 All prices are quoted and invoiced in United States Dollars."
+    ],
+    "ocr_text": "5.1 All prices are quoted and invoiced in United States Dollars.",
+    "text": "5.1 All prices are quoted and invoiced in United States Dollars.",
+    "id": "03_raw_material_supply.pdf#5.1#39"
+  },
+  {
+    "doc": "Raw Material Supply Agreement",
+    "file": "03_raw_material_supply.pdf",
+    "page": 1,
+    "section": "5. PRICE AND CURRENCY",
+    "clause": "5.2",
+    "ocr_lines": [
+      "5.2 The Reference Rate is the USD/EGP exchangerate of 50.00 published by the Central Bank of",
+      "Egypt on the date of this Agreement."
+    ],
+    "ocr_text": "5.2 The Reference Rate is the USD/EGP exchangerate of 50.00 published by the Central Bank of Egypt on the date of this Agreement.",
+    "text": "5.2 The Reference Rate is the USD/EGP exchange rate of 50.00 published by the Central Bank of Egypt on the date of this Agreement.",
+    "id": "03_raw_material_supply.pdf#5.2#40"
+  },
+  {
+    "doc": "Raw Material Supply Agreement",
+    "file": "03_raw_material_supply.pdf",
+    "page": 1,
+    "section": "5. PRICE AND CURRENCY",
+    "clause": "5.3",
+    "ocr_lines": [
+      "5.3 If the USD/EGP exchange rate moves by more than ten percent (10%) from the Reference Rate, the",
+      "Supplier shall absorb fifty percent (50%) of the movement in excess of ten percent (10%)."
+    ],
+    "ocr_text": "5.3 If the USD/EGP exchange rate moves by more than ten percent (10%) from the Reference Rate, the Supplier shall absorb fifty percent (50%) of the movement in excess of ten percent (10%).",
+    "text": "5.3 If the USD/EGP exchange rate moves by more than ten percent (10%) from the Reference Rate, the Supplier shall absorb fifty percent (50%) of the movement in excess of ten percent (10%).",
+    "id": "03_raw_material_supply.pdf#5.3#41"
+  },
+  {
+    "doc": "Raw Material Supply Agreement",
+    "file": "03_raw_material_supply.pdf",
+    "page": 1,
+    "section": "5. PRICE AND CURRENCY",
+    "clause": "5.4",
+    "ocr_lines": [
+      "5.4 The sharing mechanism in Clause 5.3 shall be applied by an adjustment credit on each invoice and",
+      "shall bereviewedby theparties every twelve (12) months."
+    ],
+    "ocr_text": "5.4 The sharing mechanism in Clause 5.3 shall be applied by an adjustment credit on each invoice and shall bereviewedby theparties every twelve (12) months.",
+    "text": "5.4 The sharing mechanism in Clause 5.3 shall be applied by an adjustment credit on each invoice and shall be reviewed by the parties every twelve (12) months.",
+    "id": "03_raw_material_supply.pdf#5.4#42"
+  },
+  {
+    "doc": "Raw Material Supply Agreement",
+    "file": "03_raw_material_supply.pdf",
+    "page": 1,
+    "section": "5. PRICE AND CURRENCY",
+    "clause": "5.5",
+    "ocr_lines": [
+      "5.5 Base pricesmay be adjusted once per year to reflect changes in international resin benchmark",
+      "prices."
+    ],
+    "ocr_text": "5.5 Base pricesmay be adjusted once per year to reflect changes in international resin benchmark prices.",
+    "text": "5.5 Base prices may be adjusted once per year to reflect changes in international resin benchmark prices.",
+    "id": "03_raw_material_supply.pdf#5.5#43"
+  },
+  {
+    "doc": "Raw Material Supply Agreement",
+    "file": "03_raw_material_supply.pdf",
+    "page": 1,
+    "section": "7. PAYMENT",
+    "clause": "7.1",
+    "ocr_lines": [
+      "7.1 The Buyer shall pay each invoice within forty-five (45) days of the invoice date."
+    ],
+    "ocr_text": "7.1 The Buyer shall pay each invoice within forty-five (45) days of the invoice date.",
+    "text": "7.1 The Buyer shall pay each invoice within forty-five (45) days of the invoice date.",
+    "id": "03_raw_material_supply.pdf#7.1#44"
+  },
+  {
+    "doc": "Raw Material Supply Agreement",
+    "file": "03_raw_material_supply.pdf",
+    "page": 1,
+    "section": "7. PAYMENT",
+    "clause": "7.2",
+    "ocr_lines": [
+      "7.2 Late payments bear interest at two percent (2%) per month and the Suppliermay suspend deliveries",
+      "if any invoice ismore than thirty (30) days overdue."
+    ],
+    "ocr_text": "7.2 Late payments bear interest at two percent (2%) per month and the Suppliermay suspend deliveries if any invoice ismore than thirty (30) days overdue.",
+    "text": "7.2 Late payments bear interest at two percent (2%) per month and the Supplier may suspend deliveries if any invoice is more than thirty (30) days overdue.",
+    "id": "03_raw_material_supply.pdf#7.2#45"
+  },
+  {
+    "doc": "Raw Material Supply Agreement",
+    "file": "03_raw_material_supply.pdf",
+    "page": 1,
+    "section": "8. MINIMUM VOLUME COMMITMENT",
+    "clause": "8.1",
+    "ocr_lines": [
+      "8.1 The Buyer shall purchase in each contract yearnot less than eighty percent (80%) of the volume",
+      "statedinits annual forecast."
+    ],
+    "ocr_text": "8.1 The Buyer shall purchase in each contract yearnot less than eighty percent (80%) of the volume statedinits annual forecast.",
+    "text": "8.1 The Buyer shall purchase in each contract year not less than eighty percent (80%) of the volume stated in its annual forecast.",
+    "id": "03_raw_material_supply.pdf#8.1#46"
+  },
+  {
+    "doc": "Raw Material Supply Agreement",
+    "file": "03_raw_material_supply.pdf",
+    "page": 1,
+    "section": "8. MINIMUM VOLUME COMMITMENT",
+    "clause": "8.2",
+    "ocr_lines": [
+      "8.2 If the Buyer purchases less than the minimum volume, it shall pay a shortfall fee equal to fifteen",
+      "percent (15%) of thevalue of the shortfall."
+    ],
+    "ocr_text": "8.2 If the Buyer purchases less than the minimum volume, it shall pay a shortfall fee equal to fifteen percent (15%) of thevalue of the shortfall.",
+    "text": "8.2 If the Buyer purchases less than the minimum volume, it shall pay a shortfall fee equal to fifteen percent (15%) of the value of the shortfall.",
+    "id": "03_raw_material_supply.pdf#8.2#47"
+  },
+  {
+    "doc": "Raw Material Supply Agreement",
+    "file": "03_raw_material_supply.pdf",
+    "page": 1,
+    "section": "12. TERM",
+    "clause": "12.1",
+    "ocr_lines": [
+      "12.1 This Agreement remains in force for three (3) years and renews automatically unless either party",
+      "gives six (6) months'written notice."
+    ],
+    "ocr_text": "12.1 This Agreement remains in force for three (3) years and renews automatically unless either party gives six (6) months'written notice.",
+    "text": "12.1 This Agreement remains in force for three (3) years and renews automatically unless either party gives six (6) months' written notice.",
+    "id": "03_raw_material_supply.pdf#12.1#48"
+  },
+  {
+    "doc": "Distribution Agreement",
+    "file": "04_distribution_agreement.pdf",
+    "page": 1,
+    "section": "",
+    "clause": "Preamble",
+    "ocr_lines": [
+      "DISTRIBUTIONAGREEMENT",
+      "This Agreement is dated 1 February 2025 and made between Delta Nile Manufacturing S.A.E.(the",
+      "\"Manufacturer\") and Cairo Retail Distribution Co.（the\"Distributor\"), both fictional entities."
+    ],
+    "ocr_text": "DISTRIBUTIONAGREEMENT This Agreement is dated 1 February 2025 and made between Delta Nile Manufacturing S.A.E.(the \"Manufacturer\") and Cairo Retail Distribution Co.（the\"Distributor\"), both fictional entities.",
+    "text": "DISTRIBUTION AGREEMENT This Agreement is dated 1 February 2025 and made between Delta Nile Manufacturing S.A.E. (the \"Manufacturer\") and Cairo Retail Distribution Co. （the \"Distributor\"), both fictional entities.",
+    "id": "04_distribution_agreement.pdf#Preamble#49"
+  },
+  {
+    "doc": "Distribution Agreement",
+    "file": "04_distribution_agreement.pdf",
+    "page": 1,
+    "section": "2. APPOINTMENT",
+    "clause": "2.1",
+    "ocr_lines": [
+      "2.1 The Manufacturer appoints the Distributor as its exclusive distributor for packaged goods in",
+      "Greater Cairo and the Deltaregion."
+    ],
+    "ocr_text": "2.1 The Manufacturer appoints the Distributor as its exclusive distributor for packaged goods in Greater Cairo and the Deltaregion.",
+    "text": "2.1 The Manufacturer appoints the Distributor as its exclusive distributor for packaged goods in Greater Cairo and the Delta region.",
+    "id": "04_distribution_agreement.pdf#2.1#50"
+  },
+  {
+    "doc": "Distribution Agreement",
+    "file": "04_distribution_agreement.pdf",
+    "page": 1,
+    "section": "2. APPOINTMENT",
+    "clause": "2.2",
+    "ocr_lines": [
+      "2.2 Sales to the Distributor represent themain channel of the Manufacturer's domesticrevenue."
+    ],
+    "ocr_text": "2.2 Sales to the Distributor represent themain channel of the Manufacturer's domesticrevenue.",
+    "text": "2.2 Sales to the Distributor represent the main channel of the Manufacturer's domestic revenue.",
+    "id": "04_distribution_agreement.pdf#2.2#51"
+  },
+  {
+    "doc": "Distribution Agreement",
+    "file": "04_distribution_agreement.pdf",
+    "page": 1,
+    "section": "6. PRICING",
+    "clause": "6.1",
+    "ocr_lines": [
+      "6.1 The Manufacturermay not increase prices by more than ten percent (10%) in any twelve-month",
+      "period and shall give no less than sixty (60) days' prior written notice of any increase."
+    ],
+    "ocr_text": "6.1 The Manufacturermay not increase prices by more than ten percent (10%) in any twelve-month period and shall give no less than sixty (60) days' prior written notice of any increase.",
+    "text": "6.1 The Manufacturermay not increase prices by more than ten percent (10%) in any twelve-month period and shall give no less than sixty (60) days' prior written notice of any increase.",
+    "id": "04_distribution_agreement.pdf#6.1#52"
+  },
+  {
+    "doc": "Distribution Agreement",
+    "file": "04_distribution_agreement.pdf",
+    "page": 1,
+    "section": "6. PRICING",
+    "clause": "6.2",
+    "ocr_lines": [
+      "6.2 All prices are denominated and payable in Egyptian Pounds."
+    ],
+    "ocr_text": "6.2 All prices are denominated and payable in Egyptian Pounds.",
+    "text": "6.2 All prices are denominated and payable in Egyptian Pounds.",
+    "id": "04_distribution_agreement.pdf#6.2#53"
+  },
+  {
+    "doc": "Distribution Agreement",
+    "file": "04_distribution_agreement.pdf",
+    "page": 1,
+    "section": "6. PRICING",
+    "clause": "6.3",
+    "ocr_lines": [
+      "6.3 If the Manufacturer increases prices in breach of Clause 6.1, the Distributor may terminate this",
+      "Agreement with thirty (30) days'notice."
+    ],
+    "ocr_text": "6.3 If the Manufacturer increases prices in breach of Clause 6.1, the Distributor may terminate this Agreement with thirty (30) days'notice.",
+    "text": "6.3 If the Manufacturer increases prices in breach of Clause 6.1, the Distributor may terminate this Agreement with thirty (30) days' notice.",
+    "id": "04_distribution_agreement.pdf#6.3#54"
+  },
+  {
+    "doc": "Distribution Agreement",
+    "file": "04_distribution_agreement.pdf",
+    "page": 1,
+    "section": "8. PAYMENT",
+    "clause": "8.1",
+    "ocr_lines": [
+      "8.1 The Distributor shall pay each invoice within sixty (60) days of delivery."
+    ],
+    "ocr_text": "8.1 The Distributor shall pay each invoice within sixty (60) days of delivery.",
+    "text": "8.1 The Distributor shall pay each invoice within sixty (60) days of delivery.",
+    "id": "04_distribution_agreement.pdf#8.1#55"
+  },
+  {
+    "doc": "Distribution Agreement",
+    "file": "04_distribution_agreement.pdf",
+    "page": 1,
+    "section": "8. PAYMENT",
+    "clause": "8.2",
+    "ocr_lines": [
+      "8.2 The Distributormay extend payment by a further thirty (30) days during any period declared by the",
+      "Distributor tobe a period of exceptional market disruption, notmore thanonce peryear."
+    ],
+    "ocr_text": "8.2 The Distributormay extend payment by a further thirty (30) days during any period declared by the Distributor tobe a period of exceptional market disruption, notmore thanonce peryear.",
+    "text": "8.2 The Distributor may extend payment by a further thirty (30) days during any period declared by the Distributor to be a period of exceptional market disruption, not more than once per year.",
+    "id": "04_distribution_agreement.pdf#8.2#56"
+  },
+  {
+    "doc": "Distribution Agreement",
+    "file": "04_distribution_agreement.pdf",
+    "page": 1,
+    "section": "10. TERM",
+    "clause": "10.1",
+    "ocr_lines": [
+      "10.1 This Agreement is valid for five (5) years from the date above."
+    ],
+    "ocr_text": "10.1 This Agreement is valid for five (5) years from the date above.",
+    "text": "10.1 This Agreement is valid for five (5) years from the date above.",
+    "id": "04_distribution_agreement.pdf#10.1#57"
+  },
+  {
+    "doc": "Board Treasury Policy",
+    "file": "05_treasury_policy.pdf",
+    "page": 1,
+    "section": "",
+    "clause": "Preamble",
+    "ocr_lines": [
+      "BOARDTREASURYPOLICY",
+      "Approved by the Board of Directors of Delta Nile Manufacturing S.A.E. (a fictional entity) on 20",
+      "November2024."
+    ],
+    "ocr_text": "BOARDTREASURYPOLICY Approved by the Board of Directors of Delta Nile Manufacturing S.A.E. (a fictional entity) on 20 November2024.",
+    "text": "BOARD TREASURY POLICY Approved by the Board of Directors of Delta Nile Manufacturing S.A.E. (a fictional entity) on 20 November 2024.",
+    "id": "05_treasury_policy.pdf#Preamble#58"
+  },
+  {
+    "doc": "Board Treasury Policy",
+    "file": "05_treasury_policy.pdf",
+    "page": 1,
+    "section": "2. OBJECTIVES",
+    "clause": "2.1",
+    "ocr_lines": [
+      "2.1 This Policy sets out how the Company manages liquidity, foreign exchange and interest rate risk."
+    ],
+    "ocr_text": "2.1 This Policy sets out how the Company manages liquidity, foreign exchange and interest rate risk.",
+    "text": "2.1 This Policy sets out how the Company manages liquidity, foreign exchange and interest rate risk.",
+    "id": "05_treasury_policy.pdf#2.1#59"
+  },
+  {
+    "doc": "Board Treasury Policy",
+    "file": "05_treasury_policy.pdf",
+    "page": 1,
+    "section": "3. FOREIGN EXCHANGE RISK",
+    "clause": "3.1",
+    "ocr_lines": [
+      "3.1 The Company shall hedge at least thirty percent (30%) of its forecast United States Dollar payments",
+      "duewithin thenext six (6) months."
+    ],
+    "ocr_text": "3.1 The Company shall hedge at least thirty percent (30%) of its forecast United States Dollar payments duewithin thenext six (6) months.",
+    "text": "3.1 The Company shall hedge at least thirty percent (30%) of its forecast United States Dollar payments due within the next six (6) months.",
+    "id": "05_treasury_policy.pdf#3.1#60"
+  },
+  {
+    "doc": "Board Treasury Policy",
+    "file": "05_treasury_policy.pdf",
+    "page": 1,
+    "section": "3. FOREIGN EXCHANGE RISK",
+    "clause": "3.2",
+    "ocr_lines": [
+      "3.2 Hedging may only use forward contracts with approved banks. Speculative positions are prohibited."
+    ],
+    "ocr_text": "3.2 Hedging may only use forward contracts with approved banks. Speculative positions are prohibited.",
+    "text": "3.2 Hedging may only use forward contracts with approved banks. Speculative positions are prohibited.",
+    "id": "05_treasury_policy.pdf#3.2#61"
+  },
+  {
+    "doc": "Board Treasury Policy",
+    "file": "05_treasury_policy.pdf",
+    "page": 1,
+    "section": "4. LIQUIDITY",
+    "clause": "4.1",
+    "ocr_lines": [
+      "4.1 The Company shall maintain cash and undrawn committed facilities of not less than three (3)",
+      "months of operating costs."
+    ],
+    "ocr_text": "4.1 The Company shall maintain cash and undrawn committed facilities of not less than three (3) months of operating costs.",
+    "text": "4.1 The Company shall maintain cash and undrawn committed facilities of not less than three (3) months of operating costs.",
+    "id": "05_treasury_policy.pdf#4.1#62"
+  },
+  {
+    "doc": "Board Treasury Policy",
+    "file": "05_treasury_policy.pdf",
+    "page": 1,
+    "section": "4. LIQUIDITY",
+    "clause": "4.2",
+    "ocr_lines": [
+      "4.2 Anydrawdown thatwouldreduceundrawn committedfacilitiesbelow EGP25,000,000 requires",
+      "prior approval ofthe Chief Executive Officer."
+    ],
+    "ocr_text": "4.2 Anydrawdown thatwouldreduceundrawn committedfacilitiesbelow EGP25,000,000 requires prior approval ofthe Chief Executive Officer.",
+    "text": "4.2 Any drawdown that would reduce undrawn committed facilities below EGP 25,000,000 requires prior approval of the Chief Executive Officer.",
+    "id": "05_treasury_policy.pdf#4.2#63"
+  },
+  {
+    "doc": "Board Treasury Policy",
+    "file": "05_treasury_policy.pdf",
+    "page": 1,
+    "section": "5. ESCALATION",
+    "clause": "5.1",
+    "ocr_lines": [
+      "5.1 Any projected breach of a financial covenant must be reported to the Board within five (5) business",
+      "days of being identified."
+    ],
+    "ocr_text": "5.1 Any projected breach of a financial covenant must be reported to the Board within five (5) business days of being identified.",
+    "text": "5.1 Any projected breach of a financial covenant must be reported to the Board within five (5) business days of being identified.",
+    "id": "05_treasury_policy.pdf#5.1#64"
+  },
+  {
+    "doc": "Board Treasury Policy",
+    "file": "05_treasury_policy.pdf",
+    "page": 1,
+    "section": "5. ESCALATION",
+    "clause": "5.2",
+    "ocr_lines": [
+      "5.2 Any price increase above five percent (5%) requires prior approval of the Board."
+    ],
+    "ocr_text": "5.2 Any price increase above five percent (5%) requires prior approval of the Board.",
+    "text": "5.2 Any price increase above five percent (5%) requires prior approval of the Board.",
+    "id": "05_treasury_policy.pdf#5.2#65"
+  }
+]
