@@ -160,3 +160,20 @@ blockquote { margin: 6px 0; padding: 6px 10px; background: #f7f7f7; border-radiu
 .term:hover .term-tip, .term:focus .term-tip { display: block; }
 
 .empty p { margin: 0; color: var(--muted); }
+
+/* Top row: question + CFO rules */
+.top-grid { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+@media (max-width: 980px) { .top-grid { grid-template-columns: 1fr; } }
+.health.warming { color: #9a4a1f; }
+
+/* CFO rules */
+.rules { list-style: none; margin: 0 0 10px; padding: 0; display: grid; gap: 8px; }
+.rules li { display: grid; grid-template-columns: 22px 1fr auto; gap: 8px; align-items: start; padding: 8px; border: 1px solid var(--border); border-radius: 8px; }
+.rule-icon { font-size: 15px; }
+.rule-body { font-size: 14px; min-width: 0; }
+.x-btn { background: none; color: var(--muted); padding: 2px 6px; font-size: 13px; }
+.x-btn:hover { color: var(--bad-text); }
+.rule-add { display: flex; gap: 6px; }
+.rule-add input { flex: 1; min-width: 0; font: inherit; font-size: 14px; padding: 6px 10px; border: 1px solid #c2c2c2; border-radius: 6px; }
+.rule-add .small-btn { margin-top: 0; }
+.rules-applied { margin-bottom: 10px; }

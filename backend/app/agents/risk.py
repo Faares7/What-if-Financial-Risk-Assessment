@@ -23,7 +23,23 @@ def _clause(doc: str, clause: str) -> dict | None:
     return None
 
 
-def gather_clauses(shock: Shock, shocked: Result, terms) -> list[dict]:
+ITEM_QUERIES = {
+    "total_debt": ["restriction on additional borrowing and financial indebtedness", "negative pledge and security over assets"],
+    "usd_loan": ["restriction on additional borrowing and financial indebtedness", "payments in US dollars and exchange rate risk"],
+    "egp_loan": ["restriction on additional borrowing and financial indebtedness", "availability and drawdown of the revolving facility"],
+    "credit_limit": ["availability and drawdown of the revolving facility", "bank may cancel undrawn commitments"],
+    "cash": ["minimum liquidity cash and undrawn facilities policy", "minimum cash balance covenant"],
+    "capex": ["capital expenditure limits and approvals", "restriction on disposals and investments"],
+    "factory_overheads": ["operating costs and energy"],
+    "imported_materials": ["payments in US dollars and exchange rate risk", "price adjustment for raw materials"],
+    "local_materials": ["price adjustment for raw materials"],
+    "tax_rate": ["taxes and gross-up of payments"],
+    "usd_loan_margin": ["interest rate margin"], "egp_loan_margin": ["interest rate margin and step-up"],
+    "loan_repayments": ["repayment schedule and instalments", "prepayment"],
+}
+
+
+def gather_clauses(shock: Shock, shocked: Result, terms, question: str = "") -> list[dict]:
     breaches = [c for c in shocked.covenants if not c["ok"]]
     picked: list[dict] = []
 
@@ -55,6 +71,12 @@ def gather_clauses(shock: Shock, shocked: Result, terms) -> list[dict]:
         queries += ["floating interest rate and margin"]
     if (shocked.values.get("free_cash_flow") or 0) < 0:
         queries += ["minimum liquidity cash and undrawn facilities policy"]
+    if (shock.input_cost_change_pct or 0) > 0:
+        queries += ["price adjustment for raw materials"]
+    for ch in shock.changes:
+        queries += ITEM_QUERIES.get(ch.item, [])
+    if question:                      # always: the question's own words, so even events without numbers find clauses
+        queries.insert(0, question)
 
     for q in queries:
         for hit in search(q, k=2):
@@ -101,11 +123,11 @@ def _results_summary(baseline: Result, shocked: Result) -> str:
     return "\n".join(lines)
 
 
-def review(shock: Shock, understood: list[str], baseline: Result, shocked: Result, terms) -> dict:
-    clauses = gather_clauses(shock, shocked, terms)
+def review(shock: Shock, understood: list[str], baseline: Result, shocked: Result, terms, question: str = "") -> dict:
+    clauses = gather_clauses(shock, shocked, terms, question)
     ids = {f"C{i + 1}": c for i, c in enumerate(clauses)}
     clause_list = "\n".join(f"[{cid}] {c['doc']}, clause {c['clause']}: {c['text']}" for cid, c in ids.items())
-    user = f"Scenario: {'; '.join(understood) or 'no numeric change'}\n\nResults:\n{_results_summary(baseline, shocked)}\n\nClauses:\n{clause_list}"
+    user = f"Question: {question}\nScenario: {'; '.join(understood) or 'no numeric change'}\n\nResults:\n{_results_summary(baseline, shocked)}\n\nClauses:\n{clause_list}"
 
     try:
         raw = chat(SYSTEM, user, schema=SCHEMA).get("red_flags", [])

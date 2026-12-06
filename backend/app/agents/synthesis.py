@@ -13,12 +13,18 @@ Write:
    - extra_credit_line: arrange a new credit line of this many EGP millions
    - input_cost_change_pct: negotiate raw material prices down (negative percent)
    - wage_change_pct: change salaries (negative = cut)
+   - capex_change_pct: change investment spending (negative = postpone / cut investments)
+   - overheads_change_pct: change factory overheads (negative = cost savings)
    Use null for levers an option does not use. An option may combine several levers.
    A purely non-numeric option (e.g. negotiate a waiver with the bank) has all levers null.
 Respect every CFO constraint and contract rule. Prefer options that fix the broken loan promises.
-If loan promises are broken, one option must be requesting a waiver from the lender (USD Term Loan Agreement 12.1)."""
+If loan promises are broken, one option must be requesting a waiver from the lender (USD Term Loan Agreement 12.1).
+If some moves are marked AI ESTIMATE, say in the brief that they are estimates because the question gave no numbers.
+If the scenario has no numeric change, say plainly in the headline that the question could not be turned into numbers,
+so the figures are unchanged, and use the brief to explain what the contracts say about it."""
 
-LEVER_KEYS = ["price_change_pct", "extra_credit_line", "input_cost_change_pct", "wage_change_pct"]
+LEVER_KEYS = ["price_change_pct", "extra_credit_line", "input_cost_change_pct", "wage_change_pct",
+              "capex_change_pct", "overheads_change_pct"]
 
 SCHEMA = {
     "type": "object",
@@ -65,6 +71,7 @@ def synthesize(understood, assumptions, comparison, shocked: Result, red_flags, 
 
     user = "\n".join([
         f"Scenario: {'; '.join(understood) or 'no numeric change'}",
+        "How the question was read:", *([f"- {a}" for a in assumptions] or ["- as stated"]),
         "Results (baseline -> scenario, EGP millions unless a ratio):", *_kpi_lines(comparison),
         "Broken loan promises:", *(breaches or ["- none"]),
         f"Interest penalty triggered: {'yes' if shocked.step_up_triggered else 'no'}",

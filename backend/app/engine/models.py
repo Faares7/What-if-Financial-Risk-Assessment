@@ -119,6 +119,16 @@ class Shock(BaseModel):
     input_cost_change_pct: Optional[float] = Field(None, gt=-100, description="Change in raw material prices (in their own currency)")
     wage_change_pct: Optional[float] = Field(None, gt=-100, description="Change in salaries")
     dso_change_days: Optional[float] = Field(None, description="Customers pay this many days later (+) or earlier (-)")
+    changes: list["ItemChange"] = Field(default_factory=list, description="Any other number in the books (see engine/items.py)")
+
+
+class ItemChange(BaseModel):
+    item: str
+    mode: Literal["pct", "add", "set"]
+    value: float
+
+
+Shock.model_rebuild()
 
 
 # ---------- Loaders ----------

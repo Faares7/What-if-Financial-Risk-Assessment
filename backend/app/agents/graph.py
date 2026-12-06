@@ -95,11 +95,17 @@ def calc(state: State) -> dict:
 
 def risk(state: State) -> dict:
     return {"risk": review(state["shock_applied"], state["parsed"]["understood"], state["baseline"],
-                           state["shocked"], state["terms"])}
+                           state["shocked"], state["terms"], state["question"])}
 
 
 def synth(state: State) -> dict:
-    assumptions = state["parsed"]["assumptions"] + ([state["demand_note"]] if state.get("demand_note") else [])
+    p = state["parsed"]
+    assumptions = p["assumptions"] + ([state["demand_note"]] if state.get("demand_note") else [])
+    if p.get("estimates"):
+        assumptions = [f"AI ESTIMATE (the question gave no numbers for: {'; '.join(p['estimated_for'])}): {e}"
+                       for e in p["estimates"]] + assumptions
+    if p.get("unsupported"):
+        assumptions.append(f"NOT CALCULATED: {'; '.join(p['unsupported'])}")
     return {"synthesis": synthesize(state["parsed"]["understood"], assumptions, state["comparison"], state["shocked"],
                                     state["risk"]["red_flags"], state["external"]["notes"],
                                     state.get("constraints", []), state["terms"])}
@@ -139,6 +145,8 @@ def to_report(s: State) -> dict:
         "parser_assumptions": p["assumptions"] + ([s["demand_note"]] if s.get("demand_note") else []),
         "ignored": p["ignored"],
         "unsupported": p["unsupported"],
+        "estimates": p.get("estimates", []),
+        "estimated_for": p.get("estimated_for", []),
         "shock": s["shock_applied"].model_dump(exclude_none=True),
         "assumptions": s["assumptions"],
         "contract_context": s["internal"],

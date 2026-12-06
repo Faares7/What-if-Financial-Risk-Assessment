@@ -69,6 +69,12 @@ def simulate(company: Company, terms: ContractTerms, shock: Shock = Shock(),
         trace.append(Line(key, label, None if value is None else round(value, 4), formula))
         return value
 
+    # Any other number in the books the scenario changes (debt, cash, capex, overheads ...)
+    from app.engine.items import apply_changes
+    company, changed = apply_changes(company, shock.changes)
+    for ch in changed:
+        rec(ch["key"], f"{ch['label']} (changed)", ch["after"], f"{ch['before']:.4g} {ch['pct']:+.4g}%")
+
     inc, bal, mkt = company.income, company.balance, company.market
     usd_loan, egp_loan = company.debt.usd_term_loan, company.debt.egp_revolver
 
@@ -147,8 +153,8 @@ def simulate(company: Company, terms: ContractTerms, shock: Shock = Shock(),
               f"EBITDA - tax - capex {inc.capex} - loan payments + working capital")
     cash_end = rec("cash_end", "Cash at year end", bal.cash + fcf, f"opening cash {bal.cash} + cash flow")
     credit_available = rec("credit_available", "Unused credit lines",
-                           egp_loan.limit - egp_loan.drawn + extra_credit_line,
-                           "undrawn EGP facility + extra credit line")
+                           max(0.0, egp_loan.limit - egp_loan.drawn) + extra_credit_line,
+                           "undrawn EGP facility (never below 0) + extra credit line")
     rec("liquidity", "Cash + unused credit", cash_end + credit_available, "year-end cash + unused credit")
     rec("runway_months", "Months until money runs out",
         (bal.cash + credit_available) / (-fcf / 12) if fcf < 0 else None,

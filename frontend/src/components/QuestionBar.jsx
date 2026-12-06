@@ -1,13 +1,6 @@
 import { useState } from 'react'
 
-export const EXAMPLES = [
-  { label: 'Dollar jumps to 70', q: 'What happens if USD/EGP jumps from 50 to 70?' },
-  { label: 'Rates +2%', q: 'What if interest rates rise by 2%?' },
-  { label: 'Sales −20%', q: 'What if our sales drop by 20%?' },
-  { label: 'Combined shock', q: 'What if the pound loses 25%, interest rates rise 3% and sales fall 10%?' },
-]
-
-export default function QuestionBar({ onRun, running }) {
+export default function QuestionBar({ onRun, running, examples = [] }) {
   const [text, setText] = useState('')
   const submit = (q) => {
     const question = (q ?? text).trim()
@@ -33,9 +26,10 @@ export default function QuestionBar({ onRun, running }) {
       </div>
       <div className="examples">
         <span className="muted small">Try:</span>
-        {EXAMPLES.map((e) => (
-          <button key={e.label} className="chip" onClick={() => submit(e.q)} disabled={running}>
-            {e.label}
+        {examples.map((e) => (
+          <button key={e.label} className="chip" onClick={() => submit(e.question)} disabled={running}
+                  title={e.saved ? 'Result saved: shows instantly' : 'Runs live (about 30 seconds)'}>
+            {e.saved && <span aria-hidden="true">⚡ </span>}{e.label}
           </button>
         ))}
       </div>

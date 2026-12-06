@@ -1,5 +1,7 @@
 """Mitigation check: the calculator re-runs every option the AI proposed, after enforcing caps and constraints."""
-from app.engine.models import Company, ContractTerms, Shock
+import re
+
+from app.engine.models import Company, ContractTerms, ItemChange, Shock
 from app.engine.simulate import simulate
 
 
@@ -41,6 +43,15 @@ def check_mitigations(mitigations: list[dict], shock: Shock, company: Company, t
     for m in mitigations:
         lv = {k: v for k, v in (m.get("levers") or {}).items() if v not in (None, 0)}
         notes = []
+        # A price CUT is not a rescue option; the AI usually meant material costs (its own text says so).
+        if lv.get("price_change_pct", 0) < 0:
+            p = lv.pop("price_change_pct")
+            text = f"{m.get('title', '')} {m.get('description', '')}".lower()
+            if "input_cost_change_pct" not in lv and re.search(r"material|supplier|input", text):
+                lv["input_cost_change_pct"] = p
+                notes.append(f"Read as material costs {p:g}% (as the option's text says), not a price cut")
+            else:
+                notes.append(f"Ignored a {p:g}% price cut: lowering prices does not help here")
         price = lv.get("price_change_pct", 0.0)
         already = shock.price_change_pct or 0.0
         if cap is not None and price and already + price > cap:
@@ -55,7 +66,11 @@ def check_mitigations(mitigations: list[dict], shock: Shock, company: Company, t
             out.append({**m, "numeric": False, "notes": notes, "result": None})
             continue
 
+        extra = [ItemChange(item=item, mode="pct", value=max(-100.0, lv[key]))
+                 for key, item in (("capex_change_pct", "capex"), ("overheads_change_pct", "factory_overheads"))
+                 if lv.get(key)]
         new = shock.model_copy(update={
+            "changes": [*shock.changes, *extra],
             "price_change_pct": (already + price) or None,
             "volume_change_pct": demand_volume(shock, price, elasticity),
             "input_cost_change_pct": ((shock.input_cost_change_pct or 0) + lv.get("input_cost_change_pct", 0)) or None,
@@ -67,7 +82,9 @@ def check_mitigations(mitigations: list[dict], shock: Shock, company: Company, t
         out.append({
             **m, "levers_applied": {"price_change_pct": price or None, "extra_credit_line": credit or None,
                                     "input_cost_change_pct": lv.get("input_cost_change_pct"),
-                                    "wage_change_pct": lv.get("wage_change_pct")},
+                                    "wage_change_pct": lv.get("wage_change_pct"),
+                                    "capex_change_pct": lv.get("capex_change_pct"),
+                                    "overheads_change_pct": lv.get("overheads_change_pct")},
             "numeric": True, "notes": notes,
             "result": {
                 "dscr": r.values["dscr"], "leverage": r.values["leverage"], "cash_end": r.values["cash_end"],

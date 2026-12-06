@@ -45,18 +45,26 @@ export function RedFlags({ flags }) {
   )
 }
 
-export function Mitigations({ items }) {
+export function Mitigations({ items, rules = [] }) {
   return (
     <Card title="Options" subtitle="Proposed by the AI, then re-tested by the calculator">
+      {rules.length > 0 && (
+        <p className="small muted rules-applied">
+          Applying {rules.length} CFO rule{rules.length > 1 ? 's' : ''}: {rules.map((r) => `“${r.text}”`).join(' · ')}
+        </p>
+      )}
       <div className="options">
         {items.map((m, i) => {
           const r = m.result
           const lv = m.levers_applied || {}
+          const signed = (v) => `${v > 0 ? '+' : ''}${v}%`
           const levers = [
-            lv.price_change_pct && `Prices +${lv.price_change_pct}%`,
+            lv.price_change_pct && `Prices ${signed(lv.price_change_pct)}`,
             lv.extra_credit_line && `New credit line ${money(lv.extra_credit_line)}`,
-            lv.input_cost_change_pct && `Materials ${lv.input_cost_change_pct > 0 ? '+' : ''}${lv.input_cost_change_pct}%`,
-            lv.wage_change_pct && `Salaries ${lv.wage_change_pct > 0 ? '+' : ''}${lv.wage_change_pct}%`,
+            lv.input_cost_change_pct && `Materials ${signed(lv.input_cost_change_pct)}`,
+            lv.wage_change_pct && `Salaries ${signed(lv.wage_change_pct)}`,
+            lv.capex_change_pct && `Investment spending ${signed(lv.capex_change_pct)}`,
+            lv.overheads_change_pct && `Factory overheads ${signed(lv.overheads_change_pct)}`,
           ].filter(Boolean)
           const broken = r ? r.covenants.filter((c) => !c.ok).map((c) => c.name) : []
           return (
@@ -92,6 +100,14 @@ export function Understood({ report, assumptions, onRerun, running }) {
       {report.understood.length > 0
         ? <ul className="understood">{report.understood.map((u) => <li key={u}>{u}</li>)}</ul>
         : <p className="muted">No number could be changed for this question.</p>}
+      {report.estimates?.length > 0 && (
+        <div className="banner warn">
+          <div className="strong">Estimated by the AI</div>
+          <div className="small">Your question gave no numbers for: {report.estimated_for.join('; ')}. The AI chose these
+            moderate moves (capped by the software). Ask again with your own numbers to replace them.</div>
+          <ul className="notes">{report.estimates.map((e) => <li key={e}>{e}</li>)}</ul>
+        </div>
+      )}
       {report.parser_assumptions.length > 0 && (
         <div className="sub-block"><div className="mini-title">How it was read</div>
           <ul className="notes">{report.parser_assumptions.map((a) => <li key={a}>{a}</li>)}</ul></div>
