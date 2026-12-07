@@ -29,6 +29,10 @@ It runs fully locally, using a local LLM through [Ollama](https://ollama.com). T
 **Requirements:** Python 3.12, Node.js 18+, Ollama, and a GPU with at least 8 GB VRAM (recommended).
 
 ```powershell
+# 0. Get the code
+git clone https://github.com/Faares7/What-if-Financial-Risk-Assessment.git
+cd What-if-Financial-Risk-Assessment
+
 # 1. Models
 ollama pull qwen2.5:7b
 ollama pull llama3.1:8b
