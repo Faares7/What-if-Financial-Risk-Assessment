@@ -154,3 +154,39 @@ def test_agent_card_never_empty(monkeypatch):
     r = sp.treasury_agent(c, base, shocked, find_breakevens(c, t, shock, 0.0))
     assert r["dropped"] == 2 and len(r["findings"]) == 1 and r["findings"][0]["auto"]
     assert "above the EGP 50M minimum" in r["findings"][0]["detail"]
+
+
+MARKET = {"fx": {"usd_egp": 53.92, "as_of": "2026-12-06T00:00:00+00:00", "source": "test", "live": False},
+          "benchmarks": {"egypt_inflation_pct": {"value": 13.0}, "sector_import_share_pct": {"value": 55},
+                         "sector_gross_margin_pct": {"value": 34}, "price_elasticity": {"value": -0.5}}}
+
+
+@pytest.mark.parametrize("shock, expect", [
+    (Shock(usd_egp_rate=70), {"Dollar and imports"}),
+    (Shock(egp_rate_change_bps=200), {"Interest rates and borrowing"}),
+    (Shock(volume_change_pct=-20), {"Demand and pricing"}),
+    (Shock(lost_customers=["biggest"]), {"Demand and pricing", "Customers"}),
+    (Shock(failed_suppliers=["main"]), {"Suppliers and materials"}),
+    (Shock(staff_changes=[StaffChange(department="production", pct=-10)]), {"Salaries and labour market"}),
+    (Shock(), {"Company costs and margins"}),
+])
+def test_market_agent_looks_at_the_question_topics(shock, expect):
+    from app.agents.context import market_topics
+    assert set(market_topics(C, shock, MARKET)) == expect
+
+
+def test_market_agent_drops_dollar_talk_when_dollar_unchanged(monkeypatch):
+    import app.agents.context as ctx
+    notes = ["Cairo Retail Distribution Co. is 18% of sales, so losing it is a big hit.",
+             "The dollar at 53.92 makes imports more expensive.",
+             "Competitors average a 34% gross margin."]
+    monkeypatch.setattr(ctx, "chat", lambda *a, **k: {"bullets": notes})
+    out = ctx.external_context(MARKET, C, Shock(lost_customers=["biggest"]), ["Customer lost"])
+    assert out["notes"] == [notes[0], notes[2]] and out["notes_dropped"] == 1 and not out["auto"]
+
+    monkeypatch.setattr(ctx, "chat", lambda *a, **k: {"bullets": [notes[1]]})
+    out = ctx.external_context(MARKET, C, Shock(lost_customers=["biggest"]), [])
+    assert out["auto"] and "18% of sales" in out["notes"][0]
+
+    out = ctx.external_context(MARKET, C, Shock(usd_egp_rate=70), [])     # the dollar is the topic: kept
+    assert out["notes"] == [notes[1]]

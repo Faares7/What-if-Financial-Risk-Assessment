@@ -184,7 +184,12 @@ export function Understood({ report, assumptions, onRerun, running }) {
 export function Market({ market }) {
   const fx = market.fx
   return (
-    <Card title="Market today" subtitle="External Market agent">
+    <Card title="Market context" subtitle="External Market agent: looks only at what this question changes">
+      {market.topics?.length > 0 && (
+        <div className="agents-off">
+          {market.topics.map((t) => <span key={t} className="agent-chip">{t}</span>)}
+        </div>
+      )}
       <div className="fx">
         <div>
           <div className="muted small"><Term name="USD/EGP" /> today</div>
@@ -194,8 +199,11 @@ export function Market({ market }) {
       </div>
       <div className="muted small">{fx.source} · {new Date(fx.as_of).toLocaleString()}</div>
       <ul className="notes market-notes">{market.notes.map((n) => <li key={n}>{n}</li>)}</ul>
+      {market.auto && <div className="muted small">Written by the software: the AI's notes did not pass the checks</div>}
       {market.notes_dropped > 0 && (
-        <div className="muted small">{market.notes_dropped} note(s) removed: they used numbers not found in the data.</div>
+        <div className="muted small" title={(market.removed || []).map((x) => `${x.why}: ${x.text}`).join('\n\n')}>
+          {market.notes_dropped} AI note(s) removed by the checks (hover to see why).
+        </div>
       )}
     </Card>
   )

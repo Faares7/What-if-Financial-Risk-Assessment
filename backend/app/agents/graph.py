@@ -91,7 +91,8 @@ def internal(state: State) -> dict:
 
 
 def external(state: State) -> dict:
-    return {"external": external_context(state["market"], state["company"], state["parsed"]["shock"])}
+    return {"external": external_context(state["market"], state["company"], state["parsed"]["shock"],
+                                         state["parsed"]["understood"])}
 
 
 def calc(state: State) -> dict:

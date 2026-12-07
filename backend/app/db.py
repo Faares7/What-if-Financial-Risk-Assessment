@@ -62,7 +62,7 @@ def delete_constraint(cid: int) -> None:
 
 # ---------- Saved results ----------
 
-CACHE_VERSION = 3   # bump when the pipeline changes, so old saved answers are not replayed
+CACHE_VERSION = 4  # bump when the pipeline changes, so old saved answers are not replayed
 
 
 def result_key(question: str, constraints: list[dict], overrides: dict) -> str:
